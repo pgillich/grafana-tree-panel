@@ -6,6 +6,8 @@ This panel plugin shows a tree from records, provided by a datasource. The plugi
 
 This plugin presents JSON API responses, for example Kubernetes resources received from Kubernetes API. A possible production environment is described at <https://github.com/pgillich/grafana-kubernetes>.
 
+Requirements: Grafana >= 13.2.4 (React 19). Older Grafana versions can use plugin version 0.1.9.
+
 Example screenshot about a Kubernetes Namespace:
 
 ![2 panels](https://github.com/pgillich/grafana-tree-panel/raw/main/images/2panels.jpg)

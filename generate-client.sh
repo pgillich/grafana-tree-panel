@@ -30,4 +30,9 @@ rm -rf ${CLIENT_TARGET}/model
 mkdir -p ${CLIENT_TARGET}/model
 cp -r tmp/model ${CLIENT_TARGET}/
 find ${CLIENT_TARGET}/model -name '*.ts' -exec sed -i "s#^import { RequestFile } from './models';\$##g" {} \;
-npx eslint --fix -c node_modules/@grafana/toolkit/src/config/eslint.plugin.js ${CLIENT_TARGET}/model/*.ts
+# Drop the Node-only (request, fs) parts, which are not needed in browser
+sed -i -e "/^import localVarRequest from 'request';\$/d" \
+    -e "/^import \* as fs from 'fs';\$/,/^export type RequestFile = .*;\$/d" \
+    -e '/^export interface Authentication {$/,$d' ${CLIENT_TARGET}/model/models.ts
+npx eslint --fix ${CLIENT_TARGET}/model/*.ts
+npx prettier --write ${CLIENT_TARGET}/model/*.ts

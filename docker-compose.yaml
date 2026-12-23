@@ -1,0 +1,13 @@
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    build:
+      args:
+        grafana_version: ${GRAFANA_VERSION:-13.2.4}
+    environment:
+      # Deprecated, but still used by this plugin's examples
+      GF_PLUGINS_PREINSTALL_SYNC: marcusolsson-json-datasource
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'

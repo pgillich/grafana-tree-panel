@@ -1,10 +1,8 @@
-import React, { FC } from 'react';
-import { Field, FieldType, PanelData, PanelProps, DataFrame, GrafanaTheme2, ArrayVector } from '@grafana/data';
-import { TreeView, TreeItem } from '@material-ui/lab';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import ChevronRighticon from '@material-ui/icons/ChevronRight';
-import { /*Field,*/ useStyles2 } from '@grafana/ui';
-import { css } from '@emotion/css';
+import React, { useState } from 'react';
+import { Field, PanelProps, DataFrame, GrafanaTheme2 } from '@grafana/data';
+import { PanelDataErrorView } from '@grafana/runtime';
+import { Icon, useStyles2 } from '@grafana/ui';
+import { css, cx } from '@emotion/css';
 import Handlebars from 'handlebars';
 import { TreeOptions, TreeLevelOrderMode, TreeFileldTemplateEngine } from 'types';
 //import { ObjectSerializer, V1Pod } from '@kubernetes/client-node';
@@ -31,86 +29,133 @@ const treeFileldTemplateEngines = new Map<
   [TreeFileldTemplateEngine.Handlebars, evalTemplateHandlebars],
 ]);
 
+Handlebars.registerHelper('printPodColumn', printPodColumn);
+
 const getStyles = (theme: GrafanaTheme2) => ({
   treeBox: css`
     max-width: 100%;
     max-height: 100%;
-    overflow: scroll;
+    overflow: auto;
+  `,
+  group: css`
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  `,
+  subGroup: css`
+    padding-left: ${theme.spacing(2)};
+  `,
+  label: css`
+    display: flex;
+    align-items: center;
+    gap: ${theme.spacing(0.5)};
+    padding: ${theme.spacing(0.25, 0.5)};
+    border-radius: ${theme.shape.radius.default};
+    cursor: pointer;
+    white-space: pre;
+    &:hover {
+      background: ${theme.colors.action.hover};
+    }
+    &:focus-visible {
+      outline: 2px solid ${theme.colors.primary.main};
+    }
+  `,
+  icon: css`
+    flex: 0 0 auto;
+    width: 16px;
+    display: inline-flex;
   `,
 });
 
-export const TreePanel: FC<Props> = ({ options, data, width, height }) => {
-  Handlebars.registerHelper('printPodColumn', printPodColumn);
-
-  if (!data.series || data.series.length === 0) {
-    throw 'no data';
-  }
-
+export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
   const styles = useStyles2(getStyles);
+  const hasSeries = !!data.series && data.series.length > 0;
 
   let onlyUndefined = true;
-  data.series.forEach((serie) => {
+  (data.series ?? []).forEach((serie) => {
     serie.fields.forEach((field) => {
-      for (let i = 0; i < field.values.length; i++) {
-        if (field.values.get(i) !== undefined) {
-          onlyUndefined = false;
-        }
+      if (field.values.some((value) => value !== undefined)) {
+        onlyUndefined = false;
       }
     });
   });
 
-  let dataItems: DataItem;
-  let defaultExpanded: string[] = [];
-
-  if (onlyUndefined) {
-    const noSeries: DataFrame[] = [];
-    dataItems = buildTreeData(options, noSeries);
-  } else {
-    addSerieColumn(options.serieColumn, data);
-    dataItems = buildTreeData(options, data.series);
-    if (options.enableConsoleLog) {
-      console.log(stringTree(dataItems, '', false));
-    }
+  const dataItems = buildTreeData(options, onlyUndefined ? [] : data.series);
+  if (!onlyUndefined && options.enableConsoleLog) {
+    console.log(stringTree(dataItems, '', false));
   }
 
-  const appendToExpanded = (item: DataItem, level: number) => {
-    if (level > 0) {
-      defaultExpanded.push(item.id);
-      item.groups.forEach((child) => {
-        appendToExpanded(child, level - 1);
-      });
-    }
-  };
-  appendToExpanded(dataItems, options.expandLevel);
+  const [expanded, setExpanded] = useState<Set<string>>(() => {
+    const defaultExpanded = new Set<string>();
+    const appendToExpanded = (item: DataItem, level: number) => {
+      if (level > 0) {
+        defaultExpanded.add(item.id);
+        item.groups.forEach((child) => appendToExpanded(child, level - 1));
+      }
+    };
+    appendToExpanded(dataItems, options.expandLevel);
 
-  const [expanded, setExpanded] = React.useState<string[]>(defaultExpanded);
-  const handleToggle = (_event: any, nodeIds: React.SetStateAction<string[]>) => {
-    setExpanded(nodeIds);
+    return defaultExpanded;
+  });
+
+  if (!hasSeries) {
+    return <PanelDataErrorView fieldConfig={fieldConfig} panelId={id} data={data} needsStringField />;
+  }
+
+  const toggle = (nodeId: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(nodeId)) {
+        next.add(nodeId);
+      }
+      return next;
+    });
   };
 
-  const loop = (item: DataItem): JSX.Element | undefined => {
+  const renderItem = (item: DataItem): React.ReactNode => {
+    const children = item.groups.size !== 0 ? orderValues(options.orderLevels)(item.groups.values()) : [];
+    const hasChildren = children.length > 0;
+    const isExpanded = hasChildren && expanded.has(item.id);
+
     return (
-      <TreeItem className="customTreeItem" key={item.id} nodeId={item.id} label={item.text}>
-        {item.groups && item.groups.size !== 0
-          ? orderValues(options.orderLevels)(item.groups.values()).map((child: DataItem) => {
-              return loop(child);
-            })
-          : undefined}
-      </TreeItem>
+      <li
+        key={item.id}
+        className="customTreeItem"
+        data-node-id={item.id}
+        role="treeitem"
+        aria-expanded={hasChildren ? isExpanded : undefined}
+        aria-selected={false}
+      >
+        <div
+          className={styles.label}
+          tabIndex={0}
+          onClick={() => hasChildren && toggle(item.id)}
+          onKeyDown={(event) => {
+            if (hasChildren && (event.key === 'Enter' || event.key === ' ')) {
+              event.preventDefault();
+              toggle(item.id);
+            }
+          }}
+        >
+          <span className={styles.icon}>
+            {hasChildren && <Icon name={isExpanded ? 'angle-down' : 'angle-right'} />}
+          </span>
+          <span className="customTreeItemLabel">{item.text}</span>
+        </div>
+        {isExpanded && (
+          <ul role="group" className={cx(styles.group, styles.subGroup)}>
+            {children.map(renderItem)}
+          </ul>
+        )}
+      </li>
     );
   };
 
   return (
     <div className={styles.treeBox}>
-      <TreeView
-        className="customTreeView"
-        defaultCollapseIcon={<ExpandMoreIcon />}
-        defaultExpandIcon={<ChevronRighticon />}
-        expanded={expanded}
-        onNodeToggle={handleToggle}
-      >
-        {loop(dataItems)}
-      </TreeView>
+      <ul role="tree" className={cx('customTreeView', styles.group)}>
+        {renderItem(dataItems)}
+      </ul>
     </div>
   );
 };
@@ -136,34 +181,14 @@ function orderValues(orderLevels: TreeLevelOrderMode) {
   };
 }
 
-function addSerieColumn(columnName: string, data: PanelData) {
-  data.series.forEach((serie) => {
-    const name = serie.name === undefined || serie.name === '' ? '<none>' : serie.name;
-    let valueNum = 0;
-    serie.fields.forEach((field) => {
-      valueNum = Math.max(field.values.length, valueNum);
-    });
-    let values: ArrayVector<string> = new ArrayVector<string>();
-    for (let i = 0; i < valueNum; i++) {
-      values.add(name);
-    }
-    const field: Field<string> = {
-      name: columnName,
-      config: {},
-      type: FieldType.string,
-      values: values,
-    } as Field;
-    serie.fields.push(field);
-  });
-}
-
 function buildTreeData(options: TreeOptions, series: DataFrame[]) {
   const name = options.rootName;
   const treeFields = options.treeFields.split('\n');
   const rootId = 'R';
   let rows: DataItem[] = [];
   series.forEach((serie) => {
-    rows.push(...getRows(serie.fields));
+    const serieName = serie.name === undefined || serie.name === '' ? '<none>' : serie.name;
+    rows.push(...getRows(serie.fields, options.serieColumn, serieName));
   });
 
   let rootItem: DataItem = {
@@ -254,7 +279,7 @@ function evalTemplateSimple(str: string, values: Map<string, string>): string {
 }
 
 function evalTemplateHandlebars(source: string, values: Map<string, string>): string {
-  var template = Handlebars.compile(source, {
+  let template = Handlebars.compile(source, {
     noEscape: true,
   });
 
@@ -262,7 +287,7 @@ function evalTemplateHandlebars(source: string, values: Map<string, string>): st
 }
 
 export function printPodColumn(jsonText: string, column: string): string {
-  var pod: V1Pod;
+  let pod: V1Pod;
   try {
     pod = ObjectSerializer.deserialize(JSON.parse(jsonText), 'V1Pod');
   } catch (err) {
@@ -274,7 +299,7 @@ export function printPodColumn(jsonText: string, column: string): string {
   return row.get(column) === undefined ? '' : String(row.get(column));
 }
 
-function getRows(fields: Field[]): DataItem[] {
+function getRows(fields: Field[], serieColumn: string, serieName: string): DataItem[] {
   let rows: DataItem[] = [];
   let len = 0;
   fields.forEach((field) => {
@@ -286,10 +311,10 @@ function getRows(fields: Field[]): DataItem[] {
   for (let i = 0; i < len; i++) {
     let rowValues = new Map<string, string>();
     fields.forEach((field) => {
-      let value = field.values.get(i);
-      if (typeof field.values.get(i) === 'object') {
+      let value = field.values[i];
+      if (typeof value === 'object') {
         try {
-          value = JSON.stringify(field.values.get(i));
+          value = JSON.stringify(value);
         } catch (err) {
           value = err instanceof Error ? err.message : String(err) + ': ' + String(value);
         }
@@ -298,6 +323,7 @@ function getRows(fields: Field[]): DataItem[] {
       }
       rowValues.set(field.name, value);
     });
+    rowValues.set(serieColumn, serieName);
 
     rows.push({
       id: '',

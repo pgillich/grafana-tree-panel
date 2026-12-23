@@ -1,5 +1,3 @@
-import localVarRequest from 'request';
-
 export * from './admissionregistrationV1ServiceReference';
 export * from './admissionregistrationV1WebhookClientConfig';
 export * from './apiextensionsV1ServiceReference';
@@ -525,18 +523,6 @@ export * from './v2beta2PodsMetricStatus';
 export * from './v2beta2ResourceMetricSource';
 export * from './v2beta2ResourceMetricStatus';
 export * from './versionInfo';
-
-import * as fs from 'fs';
-
-export interface RequestDetailedFile {
-  value: Buffer;
-  options?: {
-    filename?: string;
-    contentType?: string;
-  };
-}
-
-export type RequestFile = string | Buffer | fs.ReadStream | RequestDetailedFile;
 
 import { AdmissionregistrationV1ServiceReference } from './admissionregistrationV1ServiceReference';
 import { AdmissionregistrationV1WebhookClientConfig } from './admissionregistrationV1WebhookClientConfig';
@@ -1620,7 +1606,7 @@ export class ObjectSerializer {
         return expectedType; // the type does not have a discriminator. use it.
       } else {
         if (data[discriminatorProperty]) {
-          var discriminatorType = data[discriminatorProperty];
+          let discriminatorType = data[discriminatorProperty];
           if (typeMap[discriminatorType]) {
             return discriminatorType; // use the type given in the discriminator
           } else {
@@ -1712,74 +1698,3 @@ export class ObjectSerializer {
     }
   }
 }
-
-export interface Authentication {
-  /**
-   * Apply authentication settings to header and query params.
-   */
-  applyToRequest(requestOptions: localVarRequest.Options): Promise<void> | void;
-}
-
-export class HttpBasicAuth implements Authentication {
-  username = '';
-  password = '';
-
-  applyToRequest(requestOptions: localVarRequest.Options): void {
-    requestOptions.auth = {
-      username: this.username,
-      password: this.password,
-    };
-  }
-}
-
-export class HttpBearerAuth implements Authentication {
-  accessToken: string | (() => string) = '';
-
-  applyToRequest(requestOptions: localVarRequest.Options): void {
-    if (requestOptions && requestOptions.headers) {
-      const accessToken = typeof this.accessToken === 'function' ? this.accessToken() : this.accessToken;
-      requestOptions.headers['Authorization'] = 'Bearer ' + accessToken;
-    }
-  }
-}
-
-export class ApiKeyAuth implements Authentication {
-  apiKey = '';
-
-  constructor(private location: string, private paramName: string) {}
-
-  applyToRequest(requestOptions: localVarRequest.Options): void {
-    if (this.location === 'query') {
-      (requestOptions.qs as any)[this.paramName] = this.apiKey;
-    } else if (this.location === 'header' && requestOptions && requestOptions.headers) {
-      requestOptions.headers[this.paramName] = this.apiKey;
-    } else if (this.location === 'cookie' && requestOptions && requestOptions.headers) {
-      if (requestOptions.headers['Cookie']) {
-        requestOptions.headers['Cookie'] += '; ' + this.paramName + '=' + encodeURIComponent(this.apiKey);
-      } else {
-        requestOptions.headers['Cookie'] = this.paramName + '=' + encodeURIComponent(this.apiKey);
-      }
-    }
-  }
-}
-
-export class OAuth implements Authentication {
-  accessToken = '';
-
-  applyToRequest(requestOptions: localVarRequest.Options): void {
-    if (requestOptions && requestOptions.headers) {
-      requestOptions.headers['Authorization'] = 'Bearer ' + this.accessToken;
-    }
-  }
-}
-
-export class VoidAuth implements Authentication {
-  username = '';
-  password = '';
-
-  applyToRequest(_: localVarRequest.Options): void {
-    // Do nothing
-  }
-}
-
-export type Interceptor = (requestOptions: localVarRequest.Options) => Promise<void> | void;

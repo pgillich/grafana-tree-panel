@@ -1,5 +1,21 @@
 # Changelog
 
+<!-- 0.2.0 START -->
+
+## 0.2.0 (2026-12-)
+
+### Features and enhancements
+
+* Grafana 13 support (requires Grafana >= 13.2.4)
+* Migrated from deprecated `@grafana/toolkit` to `@grafana/create-plugin` (webpack, Jest 30, ESLint 9, Playwright e2e), Node.js 24, npm
+* React 19: Material-UI tree replaced by a Grafana UI themed tree
+
+### Bug fixes
+
+* Serie column is not added to the query result data frames anymore
+
+<!-- 0.2.0 END -->
+
 <!-- 0.1.9 START -->
 
 ## 0.1.9 (2022-06-)

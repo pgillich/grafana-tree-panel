@@ -1,0 +1,118 @@
+{
+  "title": "Grafana API (tree)",
+  "uid": "tree-panel-grafana-api",
+  "description": "Manual test of the Tree View panel: the Grafana API responses, read by the 'Grafana API' Infinity datasource (provisioning/datasources/datasources.yml)",
+  "tags": [
+    "tree-panel",
+    "example"
+  ],
+  "editable": true,
+  "graphTooltip": 0,
+  "links": [],
+  "schemaVersion": 41,
+  "timezone": "",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "pgillich-tree-panel",
+      "title": "Folder » Dashboard » Tags",
+      "description": "GET /api/search?type=dash-db",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grafana-api"
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "expandLevel": 3,
+        "orderLevels": "asc",
+        "rootName": "Dashboards",
+        "serieColumn": "serieColumn",
+        "showItemCount": true,
+        "showRoot": true,
+        "treeFields": "${Folder}\n${Dashboard}\n${Tags}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grafana-api"
+          },
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/search?type=dash-db&limit=5000",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "$map($, function($v) {\n  {\n    \"Folder\": $v.folderTitle ? $v.folderTitle : \"General\",\n    \"Dashboard\": $v.title,\n    \"Tags\": $count($v.tags) > 0 ? $join($v.tags, \", \") : \"-\"\n  }\n})",
+          "columns": [],
+          "filters": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "pgillich-tree-panel",
+      "title": "Type » Datasource » URL",
+      "description": "GET /api/datasources",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grafana-api"
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "options": {
+        "expandLevel": 3,
+        "orderLevels": "asc",
+        "rootName": "Datasources",
+        "serieColumn": "serieColumn",
+        "showItemCount": true,
+        "showRoot": true,
+        "treeFields": "${Type}\n${Name}\n${URL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grafana-api"
+          },
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/datasources",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "$map($, function($v) {\n  {\n    \"Type\": $v.type,\n    \"Name\": $v.name & ($v.isDefault ? \" (default)\" : \"\"),\n    \"URL\": $v.url ? $v.url : \"-\"\n  }\n})",
+          "columns": [],
+          "filters": []
+        }
+      ]
+    }
+  ]
+}

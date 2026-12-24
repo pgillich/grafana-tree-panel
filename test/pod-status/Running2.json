@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "127d23h",
+        "Conditions": "<none>",
+        "IP": "10.90.2.9",
+        "Name": "node-exporter-s6tbv",
+        "Node": "hu2-vmp9",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "<none>",
+        "Ready": "2/2",
+        "Restarts": "6 (32d20h ago)",
+        "Status": "Running"
+    },
     "metadata": {
         "creationTimestamp": "2021-10-15T08:36:40Z",
         "generateName": "node-exporter-",

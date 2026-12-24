@@ -1,0 +1,31 @@
+apiVersion: 1
+
+datasources:
+  - name: TestData DB
+    type: testdata
+    uid: trlxrdZVk
+    isDefault: true
+
+  # Kubernetes API with kubectl columns via kubeproxy-ext (https://github.com/pgillich/kubeproxy-ext) on the host
+  - name: Infinity
+    type: yesoreyeram-infinity-datasource
+    uid: infinity
+    url: http://host.docker.internal:8003
+    jsonData:
+      allowedHosts:
+        - http://host.docker.internal:8003
+
+  # The Grafana API itself, see examples/Grafana API (tree).json
+  # Use a Service Account token (bearerToken) instead of the basic auth for a non-local Grafana.
+  - name: Grafana API
+    type: yesoreyeram-infinity-datasource
+    uid: grafana-api
+    url: http://localhost:3000
+    basicAuth: true
+    basicAuthUser: admin
+    jsonData:
+      auth_method: basicAuth
+      allowedHosts:
+        - http://localhost:3000
+    secureJsonData:
+      basicAuthPassword: admin

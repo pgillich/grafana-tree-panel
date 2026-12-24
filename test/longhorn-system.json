@@ -4,6 +4,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.95",
+                "Name": "csi-attacher-5f46994f7-28t4p",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "8dbce7991dcd30c3c071ceb7a934047762f0a62bcb63f98394b015520ea1c013",
@@ -232,6 +244,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.230",
+                "Name": "csi-attacher-5f46994f7-5pc5s",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "4d2bcd2643b94392a283914d40e1669fc3f55f0c5ebbc5a2697f0c8f97bce2e3",
@@ -460,6 +484,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.126",
+                "Name": "csi-attacher-5f46994f7-cnnr9",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "a0e2df6f3b583d802b0dfcff9bd84158a38c7b62d749f9f456d98bf1be25858f",
@@ -688,6 +724,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.92",
+                "Name": "csi-provisioner-6ccbfbf86f-qhjwm",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "28922427773fecdd4bb408fbd81c44c6e35471d3c874471281d88b91c336ff37",
@@ -917,6 +965,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.120",
+                "Name": "csi-provisioner-6ccbfbf86f-rn889",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "88e23b398009ad6351b913dfc1eeba0b4a8f484fa8143ae17ca898d3eb1871d0",
@@ -1146,6 +1206,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.228",
+                "Name": "csi-provisioner-6ccbfbf86f-zjx9h",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "2895abe6604638a652397c40585770f2024815ff2702e9857a498b31f68ad0c7",
@@ -1375,6 +1447,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.236",
+                "Name": "csi-resizer-6dd8bd4c97-2k62f",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "04223c7e9914387da8f87edfcec72efd8845041577436379a1195249576213a0",
@@ -1605,6 +1689,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.99",
+                "Name": "csi-resizer-6dd8bd4c97-l2rwd",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "ec314a1aea62b102d27e6a66868679560c63067e2f4860a8ce3deac113446cca",
@@ -1835,6 +1931,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.115",
+                "Name": "csi-resizer-6dd8bd4c97-qdx52",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "6939148c8c64f4e292b9036937381834c51512170ac90890c05585d3e79aa05e",
@@ -2065,6 +2173,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.90",
+                "Name": "csi-snapshotter-86f65d8bc-56nd7",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "ba776545a28d40112544b97f313c789605bdf2622ec0bc9ba73d827fcda8d6ae",
@@ -2293,6 +2413,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.227",
+                "Name": "csi-snapshotter-86f65d8bc-qn6p8",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "fb260bdcee663c494c2e9d2a0ceba07fc1fa660e3aa17734d8b5682d9e144102",
@@ -2521,6 +2653,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.127",
+                "Name": "csi-snapshotter-86f65d8bc-wrn5k",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "5b53def4e2b7f5d721e5ac9e5cb35957497834ae1162f5798cd92697af6c97af",
@@ -2749,6 +2893,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.218",
+                "Name": "engine-image-ei-fa2dfbf0-2cql6",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "9e8025e9489f00f783dc62029a1571628a0ffc2aa58d40e9c2ed44b7b9cbea31",
@@ -2804,7 +2960,7 @@
                     {
                         "args": [
                             "-c",
-                            "diff /usr/local/bin/longhorn /data/longhorn \u003e /dev/null 2\u003e\u00261; if [ $? -ne 0 ]; then cp -p /usr/local/bin/longhorn /data/ \u0026\u0026 echo installed; fi \u0026\u0026 trap 'rm /data/longhorn* \u0026\u0026 echo cleaned up' EXIT \u0026\u0026 sleep infinity"
+                            "diff /usr/local/bin/longhorn /data/longhorn > /dev/null 2>&1; if [ $? -ne 0 ]; then cp -p /usr/local/bin/longhorn /data/ && echo installed; fi && trap 'rm /data/longhorn* && echo cleaned up' EXIT && sleep infinity"
                         ],
                         "command": [
                             "/bin/bash"
@@ -2817,7 +2973,7 @@
                                 "command": [
                                     "sh",
                                     "-c",
-                                    "ls /data/longhorn \u0026\u0026 /data/longhorn version --client-only"
+                                    "ls /data/longhorn && /data/longhorn version --client-only"
                                 ]
                             },
                             "failureThreshold": 3,
@@ -2995,6 +3151,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.129",
+                "Name": "engine-image-ei-fa2dfbf0-8z9kj",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "25cc9c747b8f3320c2e18ab8e92b7031320ea221a97b55973311e08b246317a3",
@@ -3050,7 +3218,7 @@
                     {
                         "args": [
                             "-c",
-                            "diff /usr/local/bin/longhorn /data/longhorn \u003e /dev/null 2\u003e\u00261; if [ $? -ne 0 ]; then cp -p /usr/local/bin/longhorn /data/ \u0026\u0026 echo installed; fi \u0026\u0026 trap 'rm /data/longhorn* \u0026\u0026 echo cleaned up' EXIT \u0026\u0026 sleep infinity"
+                            "diff /usr/local/bin/longhorn /data/longhorn > /dev/null 2>&1; if [ $? -ne 0 ]; then cp -p /usr/local/bin/longhorn /data/ && echo installed; fi && trap 'rm /data/longhorn* && echo cleaned up' EXIT && sleep infinity"
                         ],
                         "command": [
                             "/bin/bash"
@@ -3063,7 +3231,7 @@
                                 "command": [
                                     "sh",
                                     "-c",
-                                    "ls /data/longhorn \u0026\u0026 /data/longhorn version --client-only"
+                                    "ls /data/longhorn && /data/longhorn version --client-only"
                                 ]
                             },
                             "failureThreshold": 3,
@@ -3241,6 +3409,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.96",
+                "Name": "engine-image-ei-fa2dfbf0-lvkvx",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "569584f2e66732406f2c6eb552e306306f2ff432693b13ed0b283d3c7d9b19b5",
@@ -3296,7 +3476,7 @@
                     {
                         "args": [
                             "-c",
-                            "diff /usr/local/bin/longhorn /data/longhorn \u003e /dev/null 2\u003e\u00261; if [ $? -ne 0 ]; then cp -p /usr/local/bin/longhorn /data/ \u0026\u0026 echo installed; fi \u0026\u0026 trap 'rm /data/longhorn* \u0026\u0026 echo cleaned up' EXIT \u0026\u0026 sleep infinity"
+                            "diff /usr/local/bin/longhorn /data/longhorn > /dev/null 2>&1; if [ $? -ne 0 ]; then cp -p /usr/local/bin/longhorn /data/ && echo installed; fi && trap 'rm /data/longhorn* && echo cleaned up' EXIT && sleep infinity"
                         ],
                         "command": [
                             "/bin/bash"
@@ -3309,7 +3489,7 @@
                                 "command": [
                                     "sh",
                                     "-c",
-                                    "ls /data/longhorn \u0026\u0026 /data/longhorn version --client-only"
+                                    "ls /data/longhorn && /data/longhorn version --client-only"
                                 ]
                             },
                             "failureThreshold": 3,
@@ -3487,6 +3667,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.121",
+                "Name": "instance-manager-e-7c715a5a",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "dc9822171936111fa108997b4836ac1a67111f5fcfb2dbb25a6bc977944466c9",
@@ -3720,6 +3912,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.225",
+                "Name": "instance-manager-e-e691695a",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "c579d1bd02360419dfb94de0b49520ade28ce14b81fd8d57d82a3d335ba4b10b",
@@ -3953,6 +4157,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "30d14h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.97",
+                "Name": "instance-manager-e-ee426bee",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "5d606ce14d13cde3ed77eb4c7f6e9a88a86e055125948267bf6dd206bd2ba68d",
@@ -4186,6 +4402,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "30d14h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.100",
+                "Name": "instance-manager-r-05f75ac7",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "a70acf3df14c263260f04951b2e0646c32ce83ddc71210924a6d8808bad2cc11",
@@ -4403,6 +4631,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.229",
+                "Name": "instance-manager-r-74c1e529",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "ca889236cb879600cb7738545d52cddb686e183655de5c4a88ea3d28d107c421",
@@ -4620,6 +4860,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.125",
+                "Name": "instance-manager-r-e6aec4c8",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "eba083a07eb95867543b4043610c0be92873cce11a8945ab3a46792e2f31d8ef",
@@ -4837,6 +5089,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.220",
+                "Name": "longhorn-csi-plugin-hzlbr",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "2/2",
+                "Restarts": "4 (30d14h ago)",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "aee08e9d62040861f5b5b24899c4b10bdf0b093fad89171453bb84a513eecc29",
@@ -5251,6 +5515,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.111",
+                "Name": "longhorn-csi-plugin-npxkc",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "2/2",
+                "Restarts": "4 (30d14h ago)",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "3bb9f951d8d34503e769094c64da30d9fe23f7e483a91d15221c9ce856e60f3c",
@@ -5665,6 +5941,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.79",
+                "Name": "longhorn-csi-plugin-nw2lv",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "2/2",
+                "Restarts": "2 (30d14h ago)",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "94ebdc5d9f168543104d85373d76d997ef68206e98f8d03cd7ddbc6704a61fbe",
@@ -6079,6 +6367,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.124",
+                "Name": "longhorn-driver-deployer-784546d78d-nz9qv",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "b4826e46410e45584a71aa6a57e96ee22c80fb4f19f9ed7665cd5a7a93f230ef",
@@ -6333,6 +6633,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.89",
+                "Name": "longhorn-manager-5cl94",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "7e36d6beb20e9fb60df24447660007b1ace7f3e4f4a0543e9eb4892c222cdf69",
@@ -6657,6 +6969,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.107",
+                "Name": "longhorn-manager-9jgkt",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "4de3950556c028e6ed2cf8d02efd4d59fd97818797125c5b8e94492df37e441e",
@@ -6981,6 +7305,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.221",
+                "Name": "longhorn-manager-z4cr5",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "12ac439fa17d0cc91f85277667d130847ce156798382bc0c691f3b18c59e549e",
@@ -7305,6 +7641,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.131",
+                "Name": "longhorn-ui-9fdb94f9-w84gf",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "1 (30d14h ago)",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "5ad5184b8cfb2a1fa0df3a26a863c05a32df41daed752ad7c83072c52d546710",

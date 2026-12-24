@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "2d19h",
+        "Conditions": "<none>",
+        "IP": "<none>",
+        "Name": "my-nginx-5997694d7b-vfvff",
+        "Node": "demo-worker",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "0/1",
+        "Ready": "0/1",
+        "Restarts": "0",
+        "Status": "Init:0/1"
+    },
     "metadata": {
         "creationTimestamp": "2022-02-17T12:28:11Z",
         "generateName": "my-nginx-5997694d7b-",
@@ -199,4 +211,3 @@
         "startTime": "2022-02-17T12:28:11Z"
     }
 }
-

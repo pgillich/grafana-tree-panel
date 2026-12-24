@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "25d14h",
+        "Conditions": "Succeeded, The pod has completed successfully.",
+        "IP": "10.92.92.119",
+        "Name": "secret-generator--1-jvbz8",
+        "Node": "hu2-vmp9",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "<none>",
+        "Ready": "0/1",
+        "Restarts": "0",
+        "Status": "Completed"
+    },
     "metadata": {
         "annotations": {
             "cni.projectcalico.org/containerID": "7bc75dea750504c13070431483b33c225bea45685e90ad181ca292ffec2f8170",

@@ -4,6 +4,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "<none>",
+                "Name": "messaging-topology-operator-f9c69d45b-gxmj6",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "0/1",
+                "Restarts": "0",
+                "Status": "ContainerCreating"
+            },
             "metadata": {
                 "creationTimestamp": "2021-12-17T08:49:02Z",
                 "generateName": "messaging-topology-operator-f9c69d45b-",
@@ -210,6 +222,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.116",
+                "Name": "rabbitmq-cluster-operator-7cbf865f89-qwwwj",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "1 (27d8h ago)",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "7af9ffba479fa3b5c8eb69d8c59a3b01a8500b13cfd690610eaa1d7cbb14bbf0",
@@ -422,6 +446,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "30d14h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.104",
+                "Name": "rabbitmq-server-0",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "48330c56156174efead3d221176137a2935482367bc438548ced14fc8628802e",
@@ -622,7 +658,7 @@
                         "command": [
                             "sh",
                             "-c",
-                            "cp /tmp/erlang-cookie-secret/.erlang.cookie /var/lib/rabbitmq/.erlang.cookie \u0026\u0026 chmod 600 /var/lib/rabbitmq/.erlang.cookie ; cp /tmp/rabbitmq-plugins/enabled_plugins /operator/enabled_plugins ; echo '[default]' \u003e /var/lib/rabbitmq/.rabbitmqadmin.conf \u0026\u0026 sed -e 's/default_user/username/' -e 's/default_pass/password/' /tmp/default_user.conf \u003e\u003e /var/lib/rabbitmq/.rabbitmqadmin.conf \u0026\u0026 chmod 600 /var/lib/rabbitmq/.rabbitmqadmin.conf"
+                            "cp /tmp/erlang-cookie-secret/.erlang.cookie /var/lib/rabbitmq/.erlang.cookie && chmod 600 /var/lib/rabbitmq/.erlang.cookie ; cp /tmp/rabbitmq-plugins/enabled_plugins /operator/enabled_plugins ; echo '[default]' > /var/lib/rabbitmq/.rabbitmqadmin.conf && sed -e 's/default_user/username/' -e 's/default_pass/password/' /tmp/default_user.conf >> /var/lib/rabbitmq/.rabbitmqadmin.conf && chmod 600 /var/lib/rabbitmq/.rabbitmqadmin.conf"
                         ],
                         "image": "rabbitmq:3.8.26-management",
                         "imagePullPolicy": "IfNotPresent",
@@ -909,6 +945,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "30d14h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.136",
+                "Name": "rabbitmq-server-1",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "d8ebfca7f056c6ef45b8bda67911441f90cfc66fd835d994cf3a1020a35f8a65",
@@ -1109,7 +1157,7 @@
                         "command": [
                             "sh",
                             "-c",
-                            "cp /tmp/erlang-cookie-secret/.erlang.cookie /var/lib/rabbitmq/.erlang.cookie \u0026\u0026 chmod 600 /var/lib/rabbitmq/.erlang.cookie ; cp /tmp/rabbitmq-plugins/enabled_plugins /operator/enabled_plugins ; echo '[default]' \u003e /var/lib/rabbitmq/.rabbitmqadmin.conf \u0026\u0026 sed -e 's/default_user/username/' -e 's/default_pass/password/' /tmp/default_user.conf \u003e\u003e /var/lib/rabbitmq/.rabbitmqadmin.conf \u0026\u0026 chmod 600 /var/lib/rabbitmq/.rabbitmqadmin.conf"
+                            "cp /tmp/erlang-cookie-secret/.erlang.cookie /var/lib/rabbitmq/.erlang.cookie && chmod 600 /var/lib/rabbitmq/.erlang.cookie ; cp /tmp/rabbitmq-plugins/enabled_plugins /operator/enabled_plugins ; echo '[default]' > /var/lib/rabbitmq/.rabbitmqadmin.conf && sed -e 's/default_user/username/' -e 's/default_pass/password/' /tmp/default_user.conf >> /var/lib/rabbitmq/.rabbitmqadmin.conf && chmod 600 /var/lib/rabbitmq/.rabbitmqadmin.conf"
                         ],
                         "image": "rabbitmq:3.8.26-management",
                         "imagePullPolicy": "IfNotPresent",

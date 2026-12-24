@@ -3,8 +3,8 @@
   "kind": "Dashboard",
   "metadata": {
     "name": "x1hpfGb7k",
-    "generation": 2,
-    "creationTimestamp": "2026-12-23T17:32:33Z",
+    "generation": 3,
+    "creationTimestamp": "2026-12-24T11:30:08Z",
     "labels": {},
     "annotations": {}
   },
@@ -39,7 +39,7 @@
         "kind": "Panel",
         "spec": {
           "id": 2,
-          "title": "Pods by Status",
+          "title": "Phase » Namespace/App » Name image  » State",
           "description": "",
           "links": [],
           "data": {
@@ -51,64 +51,28 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
-                      "group": "marcusolsson-json-datasource",
+                      "group": "yesoreyeram-infinity-datasource",
                       "version": "v0",
                       "datasource": {
                         "name": "${datasource}"
                       },
                       "spec": {
-                        "cacheDurationSeconds": 300,
-                        "fields": [
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).namespace",
-                            "language": "jsonata",
-                            "name": "Namespace",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).appName",
-                            "language": "jsonata",
-                            "name": "App",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).name",
-                            "language": "jsonata",
-                            "name": "Name",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).statusPhase",
-                            "language": "jsonata",
-                            "name": "Status",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerCount",
-                            "language": "jsonata",
-                            "name": "Containers",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerImage",
-                            "language": "jsonata",
-                            "name": "Image",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerState",
-                            "language": "jsonata",
-                            "name": "State",
-                            "type": "string"
-                          }
-                        ],
-                        "method": "GET",
-                        "queryParams": "",
-                        "urlPath": "/api/v1/namespaces/${Namespace}/pods"
+                        "columns": [],
+                        "filters": [],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "$map(items, function($v) {\n  {\n    \"Namespace\": $v.metadata.namespace,\n    \"App\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.app ? $v.metadata.labels.app : \"-\"),\n    \"Name\": $v.metadata.name,\n    \"Image\": $join($v.spec.containers.image, \" \"),\n    \"Phase\": $v.status.phase,\n    \"State\": $v.status.containerStatuses ? $string($v.status.containerStatuses.state) : \"-\",\n    \"Status\": $v.kubectl.Status,\n    \"Ready\": $v.kubectl.Ready,\n    \"Restarts\": $v.kubectl.Restarts,\n    \"Conditions\": $v.kubectl.Conditions\n  }\n})",
+                        "source": "url",
+                        "type": "json",
+                        "url": "/api/v1/namespaces/${Namespace}/pods",
+                        "url_options": {
+                          "data": "",
+                          "method": "GET"
+                        }
                       },
                       "labels": {
-                        "grafana.app/export-label": "marcusolsson-json-datasource-1",
-                        "grafana.app/export-datasource-name": "marcusolsson-json-datasource"
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "${datasource}"
                       }
                     },
                     "refId": "A",
@@ -128,13 +92,11 @@
               "options": {
                 "expandLevel": 100,
                 "orderLevels": "asc",
-                "rootName": "Pods by Status",
+                "rootName": "Phase » ... » State",
                 "serieColumn": "serieColumn",
-                "serieVariable": "serieVariable",
                 "showItemCount": true,
                 "showRoot": true,
-                "treeFieldTemplateEngine": "simple",
-                "treeFields": "${Status}\n${Namespace}\n${App}\n${Name} [${Image}]\n${State}"
+                "treeFields": "${Phase}\n${App}\n${Name} [${Image}]\n${State}"
               },
               "fieldConfig": {
                 "defaults": {},
@@ -148,7 +110,7 @@
         "kind": "Panel",
         "spec": {
           "id": 3,
-          "title": "Pods by App",
+          "title": "Status » Namespace/App » Name image » Ready/Restarts/Conditons",
           "description": "",
           "links": [],
           "data": {
@@ -160,64 +122,28 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
-                      "group": "marcusolsson-json-datasource",
+                      "group": "yesoreyeram-infinity-datasource",
                       "version": "v0",
                       "datasource": {
                         "name": "${datasource}"
                       },
                       "spec": {
-                        "cacheDurationSeconds": 300,
-                        "fields": [
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).namespace",
-                            "language": "jsonata",
-                            "name": "Namespace",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).appName",
-                            "language": "jsonata",
-                            "name": "App",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).name",
-                            "language": "jsonata",
-                            "name": "Name",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).statusPhase",
-                            "language": "jsonata",
-                            "name": "Status",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerCount",
-                            "language": "jsonata",
-                            "name": "Containers",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerImage",
-                            "language": "jsonata",
-                            "name": "Image",
-                            "type": "string"
-                          },
-                          {
-                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerState",
-                            "language": "jsonata",
-                            "name": "State",
-                            "type": "string"
-                          }
-                        ],
-                        "method": "GET",
-                        "queryParams": "",
-                        "urlPath": "/api/v1/namespaces/${Namespace}/pods"
+                        "columns": [],
+                        "filters": [],
+                        "format": "table",
+                        "parser": "backend",
+                        "root_selector": "$map(items, function($v) {\n  {\n    \"Namespace\": $v.metadata.namespace,\n    \"App\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.app ? $v.metadata.labels.app : \"-\"),\n    \"Name\": $v.metadata.name,\n    \"Image\": $join($v.spec.containers.image, \" \"),\n    \"Phase\": $v.status.phase,\n    \"State\": $v.status.containerStatuses ? $string($v.status.containerStatuses.state) : \"-\",\n    \"Status\": $v.kubectl.Status,\n    \"Ready\": $v.kubectl.Ready,\n    \"Restarts\": $v.kubectl.Restarts,\n    \"Conditions\": $v.kubectl.Conditions\n  }\n})",
+                        "source": "url",
+                        "type": "json",
+                        "url": "/api/v1/namespaces/${Namespace}/pods",
+                        "url_options": {
+                          "data": "",
+                          "method": "GET"
+                        }
                       },
                       "labels": {
-                        "grafana.app/export-label": "marcusolsson-json-datasource-1",
-                        "grafana.app/export-datasource-name": "marcusolsson-json-datasource"
+                        "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
+                        "grafana.app/export-datasource-name": "${datasource}"
                       }
                     },
                     "refId": "A",
@@ -237,13 +163,11 @@
               "options": {
                 "expandLevel": 100,
                 "orderLevels": "asc",
-                "rootName": "Pods by App",
+                "rootName": "Status » ... » Ready/Restarts/Conditons",
                 "serieColumn": "serieColumn",
-                "serieVariable": "serieVariable",
                 "showItemCount": true,
                 "showRoot": true,
-                "treeFieldTemplateEngine": "simple",
-                "treeFields": "${Namespace}\n${App}\n(${Status}) ${Name} [${Image}]\n${State}"
+                "treeFields": "${Status}\n${App}\n${Name} [${Image}]\nReady: ${Ready}, Restarts: ${Restarts}, Conditions: ${Conditions}"
               },
               "fieldConfig": {
                 "defaults": {},
@@ -326,28 +250,33 @@
           "skipUrlSync": false,
           "query": {
             "kind": "DataQuery",
-            "group": "marcusolsson-json-datasource",
+            "group": "yesoreyeram-infinity-datasource",
             "version": "v0",
             "spec": {
-              "cacheDurationSeconds": 300,
-              "fields": [
-                {
-                  "jsonPath": "$.items[*].metadata.name"
+              "infinityQuery": {
+                "columns": [],
+                "filters": [],
+                "format": "table",
+                "parser": "backend",
+                "refId": "variable",
+                "root_selector": "items.metadata.name",
+                "source": "url",
+                "type": "json",
+                "url": "/api/v1/namespaces",
+                "url_options": {
+                  "data": "",
+                  "method": "GET"
                 }
-              ],
-              "method": "GET",
-              "queryParams": "",
-              "urlPath": "/api/v1/namespaces"
-            },
-            "labels": {
-              "grafana.app/export-label": "marcusolsson-json-datasource-1",
-              "grafana.app/export-datasource-name": "marcusolsson-json-datasource"
+              },
+              "query": "",
+              "queryType": "infinity",
+              "refId": "variable"
             }
           },
           "regex": "",
           "regexApplyTo": "value",
           "sort": "alphabeticalAsc",
-          "definition": "$.items[*].metadata.name",
+          "definition": "items.metadata.name",
           "options": [],
           "multi": false,
           "includeAll": false,
@@ -358,7 +287,7 @@
         "kind": "DatasourceVariable",
         "spec": {
           "name": "datasource",
-          "pluginId": "marcusolsson-json-datasource",
+          "pluginId": "yesoreyeram-infinity-datasource",
           "refresh": "onDashboardLoad",
           "regex": "",
           "current": {

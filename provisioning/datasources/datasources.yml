@@ -6,8 +6,11 @@ datasources:
     uid: trlxrdZVk
     isDefault: true
 
-  # Kubernetes API via `kubectl proxy --address 0.0.0.0 --accept-hosts='.*' --reject-methods=POST,PUT,PATCH` on the host
-  - name: JSON API
-    type: marcusolsson-json-datasource
-    uid: kubeproxy
-    url: http://host.docker.internal:8001
+  # Kubernetes API with kubectl columns via kubeproxy-ext (https://github.com/pgillich/kubeproxy-ext) on the host
+  - name: Infinity
+    type: yesoreyeram-infinity-datasource
+    uid: infinity
+    url: http://host.docker.internal:8003
+    jsonData:
+      allowedHosts:
+        - http://host.docker.internal:8003

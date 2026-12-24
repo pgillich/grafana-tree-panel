@@ -1,0 +1,366 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "x1hpfGb7k",
+    "generation": 2,
+    "creationTimestamp": "2026-12-23T17:32:33Z",
+    "labels": {},
+    "annotations": {}
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "spec": {
+              "limit": 100,
+              "matchAny": false,
+              "tags": [],
+              "type": "dashboard"
+            }
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Pods by Status",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "marcusolsson-json-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "cacheDurationSeconds": 300,
+                        "fields": [
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).namespace",
+                            "language": "jsonata",
+                            "name": "Namespace",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).appName",
+                            "language": "jsonata",
+                            "name": "App",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).name",
+                            "language": "jsonata",
+                            "name": "Name",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).statusPhase",
+                            "language": "jsonata",
+                            "name": "Status",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerCount",
+                            "language": "jsonata",
+                            "name": "Containers",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerImage",
+                            "language": "jsonata",
+                            "name": "Image",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerState",
+                            "language": "jsonata",
+                            "name": "State",
+                            "type": "string"
+                          }
+                        ],
+                        "method": "GET",
+                        "queryParams": "",
+                        "urlPath": "/api/v1/namespaces/${Namespace}/pods"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "marcusolsson-json-datasource-1",
+                        "grafana.app/export-datasource-name": "marcusolsson-json-datasource"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "pgillich-tree-panel",
+            "version": "0.2.0",
+            "spec": {
+              "options": {
+                "expandLevel": 100,
+                "orderLevels": "asc",
+                "rootName": "Pods by Status",
+                "serieColumn": "serieColumn",
+                "serieVariable": "serieVariable",
+                "showItemCount": true,
+                "showRoot": true,
+                "treeFields": "${Status}\n${Namespace}\n${App}\n${Name} [${Image}]\n${State}"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Pods by App",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "marcusolsson-json-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${datasource}"
+                      },
+                      "spec": {
+                        "cacheDurationSeconds": 300,
+                        "fields": [
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).namespace",
+                            "language": "jsonata",
+                            "name": "Namespace",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).appName",
+                            "language": "jsonata",
+                            "name": "App",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).name",
+                            "language": "jsonata",
+                            "name": "Name",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).statusPhase",
+                            "language": "jsonata",
+                            "name": "Status",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerCount",
+                            "language": "jsonata",
+                            "name": "Containers",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerImage",
+                            "language": "jsonata",
+                            "name": "Image",
+                            "type": "string"
+                          },
+                          {
+                            "jsonPath": "$map(items, function($v) {{\"namespace\": $v.metadata.namespace, \"name\": $v.metadata.name, \"appName\": $v.metadata.labels.\"app.kubernetes.io/name\" ? $v.metadata.labels.\"app.kubernetes.io/name\" : ($v.metadata.labels.\"app\" ? $v.metadata.labels.\"app\" : \"-\"), \"statusPhase\": $v.status.phase, \"containerCount\": $count($v.spec.containers), \"containerImage\": $join($v.spec.containers[*].image, \" \"), \"containerState\": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : \"-\", \"cluster\": $serieVariable}}).containerState",
+                            "language": "jsonata",
+                            "name": "State",
+                            "type": "string"
+                          }
+                        ],
+                        "method": "GET",
+                        "queryParams": "",
+                        "urlPath": "/api/v1/namespaces/${Namespace}/pods"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "marcusolsson-json-datasource-1",
+                        "grafana.app/export-datasource-name": "marcusolsson-json-datasource"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "pgillich-tree-panel",
+            "version": "0.2.0",
+            "spec": {
+              "options": {
+                "expandLevel": 100,
+                "orderLevels": "asc",
+                "rootName": "Pods by App",
+                "serieColumn": "serieColumn",
+                "serieVariable": "serieVariable",
+                "showItemCount": true,
+                "showRoot": true,
+                "treeFields": "${Namespace}\n${App}\n(${Status}) ${Name} [${Image}]\n${State}"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "GridLayout",
+      "spec": {
+        "items": [
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 0,
+              "width": 12,
+              "height": 11,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 12,
+              "y": 0,
+              "width": 12,
+              "height": 11,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-3"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-6h",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "Namespace Pods (tree)",
+    "variables": [
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "name": "Namespace",
+          "current": {
+            "text": "",
+            "value": ""
+          },
+          "hide": "dontHide",
+          "refresh": "onDashboardLoad",
+          "skipUrlSync": false,
+          "query": {
+            "kind": "DataQuery",
+            "group": "marcusolsson-json-datasource",
+            "version": "v0",
+            "spec": {
+              "cacheDurationSeconds": 300,
+              "fields": [
+                {
+                  "jsonPath": "$.items[*].metadata.name"
+                }
+              ],
+              "method": "GET",
+              "queryParams": "",
+              "urlPath": "/api/v1/namespaces"
+            },
+            "labels": {
+              "grafana.app/export-label": "marcusolsson-json-datasource-1",
+              "grafana.app/export-datasource-name": "marcusolsson-json-datasource"
+            }
+          },
+          "regex": "",
+          "regexApplyTo": "value",
+          "sort": "alphabeticalAsc",
+          "definition": "$.items[*].metadata.name",
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "allowCustomValue": true
+        }
+      },
+      {
+        "kind": "DatasourceVariable",
+        "spec": {
+          "name": "datasource",
+          "pluginId": "marcusolsson-json-datasource",
+          "refresh": "onDashboardLoad",
+          "regex": "",
+          "current": {
+            "text": "",
+            "value": ""
+          },
+          "options": [],
+          "multi": false,
+          "includeAll": false,
+          "label": "Datasource",
+          "hide": "dontHide",
+          "skipUrlSync": false,
+          "allowCustomValue": true
+        }
+      }
+    ]
+  }
+}

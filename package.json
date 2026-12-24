@@ -1,7 +1,7 @@
 {
   "name": "pgillich-tree-panel",
   "version": "0.2.0",
-  "description": "Tree View for JSON API datasource",
+  "description": "Tree View of records, for example Infinity datasource JSON responses",
   "scripts": {
     "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
     "dev": "webpack -w -c ./.config/webpack/webpack.config.ts --env development",
@@ -76,7 +76,6 @@
     "@grafana/runtime": "13.2.4",
     "@grafana/schema": "13.2.4",
     "@grafana/ui": "13.2.4",
-    "handlebars": "^4.7.10",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

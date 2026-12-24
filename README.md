@@ -2,116 +2,110 @@
 
 [![Build](https://github.com/pgillich/grafana-tree-panel/workflows/CI/badge.svg)](https://github.com/pgillich/grafana-tree-panel/actions?query=workflow%3A%22CI%22)
 
-This panel plugin shows a tree from records, provided by a datasource. The plugin is optized and tested with [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) datasource.
+This panel plugin shows a tree from records (rows of data frames), provided by any datasource. The recommended datasource for JSON REST APIs is [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) with its JSONata parser.
 
-This plugin presents JSON API responses, for example Kubernetes resources received from Kubernetes API. A possible production environment is described at <https://github.com/pgillich/grafana-kubernetes>.
+This plugin presents for example Kubernetes resources received from Kubernetes API. A possible production environment is described at <https://github.com/pgillich/grafana-kubernetes>.
 
 Requirements: Grafana >= 13.2.4 (React 19). Older Grafana versions can use plugin version 0.1.9.
+
+> This version is refactored and simplified, for example **NO SUPPORT** for [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) datasource and  [Handlebars](https://github.com/handlebars-lang/handlebars.js), see [Migration from 0.1.x](#migration-from-01x).
 
 Example screenshot about a Kubernetes Namespace:
 
 ![2 panels](https://github.com/pgillich/grafana-tree-panel/raw/main/images/2panels.jpg)
 
-Screenshot about a panel editor:
+## Panel Options
 
-![simple-editor](https://github.com/pgillich/grafana-tree-panel/raw/main/images/simple-editor.png)
+* **Tree root name**: text of the root item.
+* **Show root**: if disabled, the first level is shown at the top.
+* **Tree level definitions**: one level per line. `${field}` is replaced by the value of the field, other text is kept. Rows with the same text are grouped on each level, except the last level (leaves).
+* **Serie column name**: name of a virtual field, which contains the serie (data frame) name, for example to separate the results of several queries. It must differ from the real field names.
+* **Expanded levels**: number of visible levels expanded by default.
+* **Show item count**, **Order in each level**.
+
+Example:
+
+```text
+${Status}
+${Namespace}
+${App}
+(${Status}) ${Name} [${Image}]
+```
+
+All values are converted to text: objects to JSON text, `null`, `undefined` and missing fields to `undefined`.
+Complex formatting should be done in the query (for example JSONata), see below.
+
+![simple-editor](https://github.com/pgillich/grafana-tree-panel/raw/main/images/v2/simple-editor.png)
 
 ## Datasource
 
-All values from datasource are converted to string. The object type is converted to JSON string. The best datasource is [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/), but other datasources may also be used, for example TestData Logs:
+### Infinity
 
-![TestData, Logs](https://github.com/pgillich/grafana-tree-panel/raw/main/images/testdata.jpg)
+Recommended query settings (panel editor, Queries tab):
 
-The number of values in fields must be same, so missing values must be substituted. [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) supports JSONata, so it's possible.
+* **Type**: `JSON`, **Parser**: `JSONata` (Backend), **Source**: `URL`, **Format**: `Table`
+* **URL**: for example `/api/v1/namespaces/${Namespace}/pods` (relative to the datasource URL)
+* **Parsing options & Result fields** / **Rows/Root**: a JSONata expression, which returns one object per tree item. Each object key becomes a field. **Columns** can be left empty.
 
-Example JSONata expression for Kubernetes API, which substitutes the missing values (`appName`, `containerState`) and generates string about lists (`containerImage`, `containerState`):
+The datasource URL must be added to the **Allowed hosts** of the Infinity datasource.
+
+Example JSONata expression for the Kubernetes API extended by [kubeproxy-ext](https://github.com/pgillich/kubeproxy-ext) (`kubectl` columns, for example the same `STATUS` as `kubectl get pod`):
 
 ```jsonata
-$map(items, function($v) {{"namespace": $v.metadata.namespace, "name": $v.metadata.name, "appName": $v.metadata.labels."app.kubernetes.io/name" ? $v.metadata.labels."app.kubernetes.io/name" : ($v.metadata.labels."app" ? $v.metadata.labels."app" : "-"), "statusPhase": $v.status.phase, "containerCount": $count($v.spec.containers), "containerImage": $join($v.spec.containers[*].image, " "), "containerState": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : "-"}})
+$map(items, function($v) {
+  {
+    "Namespace": $v.metadata.namespace,
+    "App": $v.metadata.labels."app.kubernetes.io/name" ? $v.metadata.labels."app.kubernetes.io/name" : ($v.metadata.labels.app ? $v.metadata.labels.app : "-"),
+    "Name": $v.metadata.name,
+    "Image": $join($v.spec.containers.image, " "),
+    "Phase": $v.status.phase,
+    "State": $v.status.containerStatuses ? $string($v.status.containerStatuses.state) : "-",
+    "Status": $v.kubectl.Status,
+    "Ready": $v.kubectl.Ready,
+    "Restarts": $v.kubectl.Restarts,
+    "Conditions": $v.kubectl.Conditions
+  }
+})
 ```
 
-If Grafana runs outside of the Kubernetes cluster, a `kubectl proxy` command can create API endpoint for [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) in order to access the cluster:
+A label can also be built in the query, for example `"Pod": "(" & $v.kubectl.Status & ") " & $v.metadata.name`, and used as `${Pod}`.
+
+If Grafana runs outside of the Kubernetes cluster, a `kubectl proxy` command creates an API endpoint for kubeproxy-ext:
 
 ```sh
+# With full access from outside the cluster
 kubectl proxy --address 0.0.0.0 --accept-hosts='.*' --reject-methods=POST,PUT,PATCH -v5
+# Or port-forward to kubeproxy-ext only
+kubectl --namespace monitoring port-forward svc/kubectl-proxy --address 0.0.0.0 8003:8003
 ```
 
-It's highly recommended to use same JSONata expression in field definition, only the selected field should be different, for example:
+Notes:
 
-![Query editor 1](https://github.com/pgillich/grafana-tree-panel/raw/main/images/query_1.jpg)
+* Dashboard variables are inserted as text into the JSONata expression, so string values must be quoted, for example `"${Namespace}"`.
+* Infinity sorts the object keys of JSON values (for example the result of `$string()`).
 
-![Query editor 2](https://github.com/pgillich/grafana-tree-panel/raw/main/images/query_2.jpg)
+### Other datasources
 
-## Panel Options
+Any datasource can be used, which returns data frames, for example TestData Logs or Loki:
 
-Option descriptions can be read on the panel option editor:
+![TestData, Logs](https://github.com/pgillich/grafana-tree-panel/raw/main/images/v2/testdata.jpg)
 
-![Panel options](https://github.com/pgillich/grafana-tree-panel/raw/main/images/options.jpg)
+### JSON API (deprecated)
 
-The default template engine is a simple and fast `${field}`-style expression processor, for example:
+The deprecated [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) datasource still works, but its support ends on 2027-02-01.
 
-```text
-${statusPhase}
-${namespace}
-${appName} ${name}
-${containerImage}
-```
+## Migration from 0.1.x
 
-If a more complex template engine is needed, [Handlebars](https://github.com/handlebars-lang/handlebars.js) can be used,
-which is a `{{field}}`-style engine, for example:
-
-![handlebars-options](https://github.com/pgillich/grafana-tree-panel/raw/main/images/handlebars-options.jpg)
-
-Screenshot about a panel editor, with Handlebars engine:
-
-![handlebars-editor](https://github.com/pgillich/grafana-tree-panel/raw/main/images/handlebars-editor.png)
-
-## Handlebars extensions
-
-### Pod info
-
-An additional function is added to [Handlebars](https://github.com/handlebars-lang/handlebars.js), for having better information about Kubernetes Pods.
-It's complex to evaluate the `STATUS` and other `kubectl get pod -o wide` columns from Kubernetes API responses,
-so the [printPod()](https://github.com/kubernetes/kubernetes/blob/master/pkg/printers/internalversion/printers.go#L741) function was ported to TypeScript. The syntax is: `{{printPodColumn <whole_pod> "<column>"}}`, where `<whole_pod>` the field, which contains the whole pod, `<column>` is the `kubectl get pod -o wide` column name, for example:
-
-* `NAME`
-* `READY`
-* `STATUS`
-* `RESTARTS`
-* `AGE`
-* `IP`
-* `NODE`
-* `NOMINATED_NODE`
-* `READINESS_GATES`
-* `MESSAGE`
-
-The `AGE` behaves a little bit different: it's a little bit more precise.
-The `MESSAGE` column contains additional info (reason) about the `STATUS`.
-Example for `printPodColumn`:
-
-```text
-{{printPodColumn rawPod "STATUS"}}
-{{namespace}}
-{{appName}} {{name}}
-{{containerImage}} {{printPodColumn rawPod "MESSAGE"}}
-```
-
-Example JSONata datasource expression for above template:
-
-```jsonata
-$map(items, function($v) {{"rawPod": $v, "namespace": $v.metadata.namespace, "name": $v.metadata.name, "appName": $v.metadata.labels."app.kubernetes.io/name" ? $v.metadata.labels."app.kubernetes.io/name" : ($v.metadata.labels."app" ? $v.metadata.labels."app" : "-"), "statusPhase": $v.status.phase, "containerCount": $count($v.spec.containers), "containerImage": $join($v.spec.containers[*].image, " "), "containerState": $v.status.containerStatuses[*].state ? $string($v.status.containerStatuses[*].state) : "-"}})
-```
-
-Example screenshot for comparing Pod status info form raw Kubernetes API and from `printPodColumn` function:
-
-![simple-handlebars](https://github.com/pgillich/grafana-tree-panel/raw/main/images/simple-handlebars.png)
+* The Handlebars template engine is removed: replace `{{field}}` by `${field}`.
+* `printPodColumn` is removed: use the `kubectl` columns of kubeproxy-ext (for example `${Status}`), or build the text in the JSONata query.
+* JSON API queries: move the common JSONata expression of the fields to the Infinity **Rows/Root**, the object keys become the field names.
 
 ## Example Dashboards
 
-Example dashboards can be found in [examples](https://github.com/pgillich/grafana-tree-panel/raw/main/examples).
+Example dashboards can be found in [examples](https://github.com/pgillich/grafana-tree-panel/raw/main/examples) (Infinity + kubeproxy-ext).
 
-* `Namespace Pods.json` Pods of a selected Namespace, Simple template engine
-* `All Pods.json` Pods of all Namespaces, Handlebars template engine with `kubectl` columns.
+* `Namespace Pods (tree).json` Pods of a selected Namespace
+* `All Pods (tree).json` Pods of all Namespaces, raw Kubernetes phase and `kubectl` columns.
 
 ## Creating Issues
 

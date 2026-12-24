@@ -3,33 +3,20 @@ import { Field, PanelProps, DataFrame, GrafanaTheme2 } from '@grafana/data';
 import { PanelDataErrorView } from '@grafana/runtime';
 import { Icon, useStyles2 } from '@grafana/ui';
 import { css, cx } from '@emotion/css';
-import Handlebars from 'handlebars';
-import { TreeOptions, TreeLevelOrderMode, TreeFileldTemplateEngine } from 'types';
-//import { ObjectSerializer, V1Pod } from '@kubernetes/client-node';
-import { ObjectSerializer, V1Pod } from './kubernetes_client-node/model/models';
-import { printPod } from 'printers';
+import { TreeOptions, TreeLevelOrderMode } from 'types';
 
 export interface Props extends PanelProps<TreeOptions> {}
+
+type Row = Map<string, string>;
 
 interface DataItem {
   id: string;
   text: string;
-  rows: DataItem[];
-  groups: Map<string, DataItem>;
-  values: Map<string, string>;
+  children: DataItem[];
 }
 
 export const idSep = ':';
-
-const treeFileldTemplateEngines = new Map<
-  TreeFileldTemplateEngine,
-  (str: string, values: Map<string, string>) => string
->([
-  [TreeFileldTemplateEngine.Simple, evalTemplateSimple],
-  [TreeFileldTemplateEngine.Handlebars, evalTemplateHandlebars],
-]);
-
-Handlebars.registerHelper('printPodColumn', printPodColumn);
+const rootId = 'R';
 
 const getStyles = (theme: GrafanaTheme2) => ({
   treeBox: css`
@@ -71,18 +58,12 @@ export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
   const styles = useStyles2(getStyles);
   const hasSeries = !!data.series && data.series.length > 0;
 
-  let onlyUndefined = true;
-  (data.series ?? []).forEach((serie) => {
-    serie.fields.forEach((field) => {
-      if (field.values.some((value) => value !== undefined)) {
-        onlyUndefined = false;
-      }
-    });
-  });
-
-  const dataItems = buildTreeData(options, onlyUndefined ? [] : data.series);
-  if (!onlyUndefined && options.enableConsoleLog) {
-    console.log(stringTree(dataItems, '', false));
+  let rootItem: DataItem = { id: rootId, text: options.rootName, children: [] };
+  let buildError: string | undefined;
+  try {
+    rootItem = buildTreeData(options, onlyEmptyValues(data.series ?? []) ? [] : data.series);
+  } catch (err) {
+    buildError = err instanceof Error ? err.message : String(err);
   }
 
   const [expanded, setExpanded] = useState<Set<string>>(() => {
@@ -90,16 +71,19 @@ export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
     const appendToExpanded = (item: DataItem, level: number) => {
       if (level > 0) {
         defaultExpanded.add(item.id);
-        item.groups.forEach((child) => appendToExpanded(child, level - 1));
+        item.children.forEach((child) => appendToExpanded(child, level - 1));
       }
     };
-    appendToExpanded(dataItems, options.expandLevel);
+    // a hidden root is always expanded, expandLevel counts the visible levels
+    appendToExpanded(rootItem, options.showRoot === false ? options.expandLevel + 1 : options.expandLevel);
 
     return defaultExpanded;
   });
 
-  if (!hasSeries) {
-    return <PanelDataErrorView fieldConfig={fieldConfig} panelId={id} data={data} needsStringField />;
+  if (!hasSeries || buildError !== undefined) {
+    return (
+      <PanelDataErrorView fieldConfig={fieldConfig} panelId={id} data={data} message={buildError} needsStringField />
+    );
   }
 
   const toggle = (nodeId: string) => {
@@ -113,7 +97,7 @@ export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
   };
 
   const renderItem = (item: DataItem): React.ReactNode => {
-    const children = item.groups.size !== 0 ? orderValues(options.orderLevels)(item.groups.values()) : [];
+    const children = orderItems(item.children, options.orderLevels);
     const hasChildren = children.length > 0;
     const isExpanded = hasChildren && expanded.has(item.id);
 
@@ -151,199 +135,108 @@ export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
     );
   };
 
+  const topItems = options.showRoot === false ? orderItems(rootItem.children, options.orderLevels) : [rootItem];
+
   return (
     <div className={styles.treeBox}>
       <ul role="tree" className={cx('customTreeView', styles.group)}>
-        {renderItem(dataItems)}
+        {topItems.map(renderItem)}
       </ul>
     </div>
   );
 };
 
-function jsonMapReplacer(_key: string, value: any): any {
-  if (value instanceof Map) {
-    return Array.from(value.entries());
-  } else {
-    return value;
-  }
+// Empty lists: JSON API returns one undefined row, Infinity (without columns) one null row
+function onlyEmptyValues(series: DataFrame[]): boolean {
+  return series.every((serie) =>
+    serie.fields.every((field) => field.values.every((value) => value === undefined || value === null))
+  );
 }
 
-function orderValues(orderLevels: TreeLevelOrderMode) {
-  return (valuesIterator: IterableIterator<DataItem>): DataItem[] => {
-    let values = [...valuesIterator];
-    const sorterAsc = (a: DataItem, b: DataItem) => (a.text.toLowerCase() > b.text.toLowerCase() ? 1 : -1);
-    const sorterDesc = (a: DataItem, b: DataItem) => (a.text.toLowerCase() < b.text.toLowerCase() ? 1 : -1);
-    const sorter = orderLevels === TreeLevelOrderMode.Asc ? sorterAsc : sorterDesc;
+function orderItems(items: DataItem[], orderLevels: TreeLevelOrderMode): DataItem[] {
+  const direction = orderLevels === TreeLevelOrderMode.Desc ? -1 : 1;
 
-    values.sort(sorter);
-
-    return values;
-  };
+  return [...items].sort((a, b) => {
+    const textA = a.text.toLowerCase();
+    const textB = b.text.toLowerCase();
+    return textA === textB ? 0 : textA > textB ? direction : -direction;
+  });
 }
 
-function buildTreeData(options: TreeOptions, series: DataFrame[]) {
-  const name = options.rootName;
-  const treeFields = options.treeFields.split('\n');
-  const rootId = 'R';
-  let rows: DataItem[] = [];
+function buildTreeData(options: TreeOptions, series: DataFrame[]): DataItem {
+  const rows: Row[] = [];
   series.forEach((serie) => {
     const serieName = serie.name === undefined || serie.name === '' ? '<none>' : serie.name;
     rows.push(...getRows(serie.fields, options.serieColumn, serieName));
   });
 
-  let rootItem: DataItem = {
+  return {
     id: rootId,
-    text: options.showItemCount ? name + ' (' + rows.length + ')' : name,
-    rows: rows,
-    groups: new Map<string, DataItem>(),
-    values: new Map<string, string>(),
+    text: options.showItemCount ? `${options.rootName} (${rows.length})` : options.rootName,
+    children: buildLevel(rootId, rows, options.treeFields.split('\n'), options.showItemCount),
   };
-
-  childrenByField(rootItem, options, treeFields);
-  if (options.enableConsoleLog) {
-    console.log(JSON.stringify(rootItem, jsonMapReplacer));
-  }
-
-  return rootItem;
 }
 
-function childrenByField(item: DataItem, options: TreeOptions, treeFields: string[]) {
-  const treeField = treeFields[0];
+function buildLevel(parentId: string, rows: Row[], templates: string[], showItemCount: boolean): DataItem[] {
+  const [template, ...subTemplates] = templates;
 
-  if (treeFields.length === 1) {
-    let itemIdx = 0;
-    item.rows.forEach((child) => {
-      const key = evalTemplate(options.treeFieldTemplateEngine, treeField, child.values);
-      const childId = item.id + idSep + correctId(key) + idSep + String(itemIdx++);
-      item.groups.set(key, {
-        id: childId,
-        text: key,
-        rows: [],
-        groups: new Map<string, DataItem>(),
-        values: child.values,
-      });
+  // leaves are not merged, so rows with the same label remain separate items
+  if (subTemplates.length === 0) {
+    return rows.map((row, idx) => {
+      const text = evalTemplate(template, row);
+      return { id: childId(parentId, text, idx), text, children: [] };
     });
-    item.rows = [];
-
-    return;
   }
 
-  let itemIdx = 0;
-  item.rows.forEach((child) => {
-    const key = evalTemplate(options.treeFieldTemplateEngine, treeField, child.values);
-    const childId = item.id + idSep + correctId(key) + idSep + String(itemIdx++);
-    if (!item.groups.has(key)) {
-      item.groups.set(key, {
-        id: childId,
-        text: key,
-        rows: [],
-        groups: new Map<string, DataItem>(),
-        values: new Map<string, string>(),
-      });
-    }
-
-    item.groups.get(key)!.rows.push(child);
+  const groups = new Map<string, Row[]>();
+  rows.forEach((row) => {
+    const text = evalTemplate(template, row);
+    groups.set(text, [...(groups.get(text) ?? []), row]);
   });
 
-  item.groups.forEach((child) => {
-    if (options.showItemCount) {
-      child.text += ' (' + child.rows.length + ')';
-    }
-    childrenByField(child, options, treeFields.slice(1));
+  return [...groups.entries()].map(([text, groupRows], idx) => {
+    const id = childId(parentId, text, idx);
+    return {
+      id,
+      text: showItemCount ? `${text} (${groupRows.length})` : text,
+      children: buildLevel(id, groupRows, subTemplates, showItemCount),
+    };
   });
-
-  item.rows = [];
 }
 
-function evalTemplate(templateEngine: TreeFileldTemplateEngine, str: string, values: Map<string, string>): string {
-  const templateFunc = treeFileldTemplateEngines.get(templateEngine);
-  if (templateFunc === undefined) {
-    return 'Internal error: templateEngine is undefined';
-  }
-  let evaluated = '';
+function childId(parentId: string, text: string, idx: number): string {
+  return parentId + idSep + correctId(text) + idSep + String(idx);
+}
 
-  try {
-    evaluated = templateFunc(str, values);
-  } catch (err) {
-    evaluated = err instanceof Error ? err.message : String(err);
+export function evalTemplate(template: string, values: Row): string {
+  return template.replace(/\$\{(.*?)\}/g, (_match, name: string) => values.get(name) ?? 'undefined');
+}
+
+function toText(value: unknown): string {
+  if (value === null || value === undefined) {
+    return 'undefined';
+  }
+  if (typeof value === 'object') {
+    return JSON.stringify(value);
   }
 
-  return evaluated;
+  return String(value);
 }
 
-function evalTemplateSimple(str: string, values: Map<string, string>): string {
-  const evalTemplate = (str: string, values: Map<string, string>) =>
-    str.replace(/\${(.*?)}/g, (x, g) => String(values.get(String(g))));
-
-  return evalTemplate(str, values);
-}
-
-function evalTemplateHandlebars(source: string, values: Map<string, string>): string {
-  let template = Handlebars.compile(source, {
-    noEscape: true,
-  });
-
-  return template(Object.fromEntries(values));
-}
-
-export function printPodColumn(jsonText: string, column: string): string {
-  let pod: V1Pod;
-  try {
-    pod = ObjectSerializer.deserialize(JSON.parse(jsonText), 'V1Pod');
-  } catch (err) {
-    return err instanceof Error ? err.message : String(err);
+function getRows(fields: Field[], serieColumn: string, serieName: string): Row[] {
+  if (fields.some((field) => field.name === serieColumn)) {
+    throw new Error(`Field "${serieColumn}" conflicts with the Serie column name, change the Serie column name`);
   }
+  const len = fields.reduce((max, field) => Math.max(max, field.values.length), 0);
 
-  const row = printPod(pod, new Date());
-
-  return row.get(column) === undefined ? '' : String(row.get(column));
-}
-
-function getRows(fields: Field[], serieColumn: string, serieName: string): DataItem[] {
-  let rows: DataItem[] = [];
-  let len = 0;
-  fields.forEach((field) => {
-    if (field.values.length > len) {
-      len = field.values.length;
-    }
-  });
-
+  const rows: Row[] = [];
   for (let i = 0; i < len; i++) {
-    let rowValues = new Map<string, string>();
-    fields.forEach((field) => {
-      let value = field.values[i];
-      if (typeof value === 'object') {
-        try {
-          value = JSON.stringify(value);
-        } catch (err) {
-          value = err instanceof Error ? err.message : String(err) + ': ' + String(value);
-        }
-      } else {
-        value = String(value);
-      }
-      rowValues.set(field.name, value);
-    });
-    rowValues.set(serieColumn, serieName);
-
-    rows.push({
-      id: '',
-      text: '',
-      rows: [],
-      groups: new Map<string, DataItem>(),
-      values: rowValues,
-    });
+    const row: Row = new Map(fields.map((field) => [field.name, toText(field.values[i])]));
+    row.set(serieColumn, serieName);
+    rows.push(row);
   }
 
   return rows;
-}
-
-function stringTree(item: DataItem, indent: string, showId: boolean): string {
-  let stringItem = (showId ? indent + item.id + '\n' : '') + indent + item.text + '\n';
-  item.groups.forEach((child) => {
-    stringItem += stringTree(child, indent + '  ', showId);
-  });
-
-  return stringItem;
 }
 
 /*

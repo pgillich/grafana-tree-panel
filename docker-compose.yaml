@@ -7,7 +7,6 @@ services:
       args:
         grafana_version: ${GRAFANA_VERSION:-13.2.4}
     environment:
-      # Deprecated, but still used by this plugin's examples
-      GF_PLUGINS_PREINSTALL_SYNC: marcusolsson-json-datasource
+      GF_PLUGINS_PREINSTALL_SYNC: yesoreyeram-infinity-datasource
     extra_hosts:
       - 'host.docker.internal:host-gateway'

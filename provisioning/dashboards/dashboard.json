@@ -21,7 +21,7 @@
         "rootName": "Pods",
         "serieColumn": "serieColumn",
         "showItemCount": true,
-        "treeFieldTemplateEngine": "simple",
+
         "treeFields": "${namespace}\n${appName}\n${name} (${statusPhase})"
       },
       "targets": [

@@ -1,6 +1,18 @@
 {
   "apiVersion": "v1",
   "kind": "Pod",
+  "kubectl": {
+    "Age": "2d19h",
+    "Conditions": "<none>",
+    "IP": "10.92.81.12",
+    "Name": "ksniff-8ljgd",
+    "Node": "o-k8s-vps1",
+    "NominatedNode": "<none>",
+    "ReadinessGates": "<none>",
+    "Ready": "0/1",
+    "Restarts": "0",
+    "Status": "ImageInspectError"
+  },
   "metadata": {
     "annotations": {
       "cni.projectcalico.org/containerID": "41c89c97ca8689cd62e5407c77130c4b1789f72ff1477180fad1888676dc1a10",

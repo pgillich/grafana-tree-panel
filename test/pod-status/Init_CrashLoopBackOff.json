@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "18d23h",
+        "Conditions": "<none>",
+        "IP": "10.92.92.184",
+        "Name": "kratos-6c76994b97-gstzr",
+        "Node": "hu2-vmp9",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "<none>",
+        "Ready": "0/1",
+        "Restarts": "5345 (6m54s ago)",
+        "Status": "Init:CrashLoopBackOff"
+    },
     "metadata": {
         "annotations": {
             "cni.projectcalico.org/containerID": "16e500cf5a2ecd3355694a687563b4b8ee93497f2b4b18d0441a04d418208e9f",
@@ -95,7 +107,7 @@
             {
                 "args": [
                     "-c",
-                    "cd /config-templates \u0026\u0026 for f in ./* ; do envsubst \u003c \"$f\" \u003e \"/etc/config/kratos/$f\"  ; done"
+                    "cd /config-templates && for f in ./* ; do envsubst < \"$f\" > \"/etc/config/kratos/$f\"  ; done"
                 ],
                 "command": [
                     "bash"

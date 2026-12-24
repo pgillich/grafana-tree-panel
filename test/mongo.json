@@ -4,6 +4,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.217",
+                "Name": "mongodb-exporter-prometheus-mongodb-exporter-6dcdd8c8fc-zqffr",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "checksum/config": "0a32cd9c1df183fde50fb7709a3d22489327645c3ff311d7290d65e82ebb23e1",
@@ -241,6 +253,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "Failed, The pod failed.",
+                "IP": "10.72.106.17",
+                "Name": "mongodb-exporter-prometheus-mongodb-exporter-test-connection",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "0/1",
+                "Restarts": "0",
+                "Status": "Error"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "92b4381abbb7973d33e3283f9778ee0f01801d24a8b571fa3d9decda1ba3fc4b",
@@ -419,6 +443,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "64d23h",
+                "Conditions": "<none>",
+                "IP": "10.72.78.102",
+                "Name": "percona-server-mongodb-operator-fcc5c8d6-sqb8m",
+                "Node": "o-k8s-vps2",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "0389d917c1ca4d75b487ffeaa0151eaec2f7d033de3bd88091c75307e8b385d9",
@@ -633,6 +669,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "30d14h",
+                "Conditions": "<none>",
+                "IP": "10.72.106.241",
+                "Name": "vcc-rs0-0",
+                "Node": "o-k8s-vps3",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "a6ee2f685dab498fa6c5fa9093325606201a15f4152f4929584f279c9b3e2bab",
@@ -1061,6 +1109,18 @@
         {
             "apiVersion": "v1",
             "kind": "Pod",
+            "kubectl": {
+                "Age": "30d14h",
+                "Conditions": "<none>",
+                "IP": "10.72.81.105",
+                "Name": "vcc-rs0-1",
+                "Node": "o-k8s-vps1",
+                "NominatedNode": "<none>",
+                "ReadinessGates": "<none>",
+                "Ready": "1/1",
+                "Restarts": "0",
+                "Status": "Running"
+            },
             "metadata": {
                 "annotations": {
                     "cni.projectcalico.org/containerID": "dfb10228eac0d296d701cc3d1968356fb259b78273addd61770a2023dc7d0716",

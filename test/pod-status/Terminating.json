@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "33d19h",
+        "Conditions": "<none>",
+        "IP": "10.92.124.218",
+        "Name": "coredns-8474476ff8-m8xzl",
+        "Node": "hu2-vmp3",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "<none>",
+        "Ready": "1/1",
+        "Restarts": "0",
+        "Status": "Terminating"
+    },
     "metadata": {
         "annotations": {
             "cni.projectcalico.org/containerID": "13b9aeed2d818cbf167445fd81397d9ca05ea8f3c49818635bddfc7b13bb8e9f",

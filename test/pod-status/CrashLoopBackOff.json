@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "18d23h",
+        "Conditions": "<none>",
+        "IP": "10.92.92.14",
+        "Name": "longhorn-driver-deployer-69985cff47-zrr68",
+        "Node": "hu2-vmp9",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "<none>",
+        "Ready": "0/1",
+        "Restarts": "3778 (7m42s ago)",
+        "Status": "CrashLoopBackOff"
+    },
     "metadata": {
         "annotations": {
             "cni.projectcalico.org/containerID": "768e7d4a60bc28ff7cb5d1bcb8a7bcec5924e6d57577b9b7e1eb644f254dbc4d",

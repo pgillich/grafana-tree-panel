@@ -5,12 +5,12 @@
   "id": "pgillich-tree-panel",
   "state": "beta",
   "info": {
-    "description": "Tree View for JSON API datasource. It can show JSON REST API responses, for example: Kubernetes API",
+    "description": "Tree View of records. It can show JSON REST API responses (Infinity datasource), for example: Kubernetes API",
     "author": {
       "name": "Peter Gillich",
       "url": "https://github.com/pgillich/"
     },
-    "keywords": ["grafana", "plugin", "panel", "tree", "rest", "json", "jsonata", "kubernetes"],
+    "keywords": ["grafana", "plugin", "panel", "tree", "rest", "json", "jsonata", "infinity", "kubernetes"],
     "logos": {
       "small": "img/logo.svg",
       "large": "img/logo.svg"

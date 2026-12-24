@@ -1,6 +1,18 @@
 {
     "apiVersion": "v1",
     "kind": "Pod",
+    "kubectl": {
+        "Age": "103d16h",
+        "Conditions": "<none>",
+        "IP": "10.92.124.5",
+        "Name": "percona-server-mongodb-operator-7d76d4844d-2wjwv",
+        "Node": "hu2-vmp3",
+        "NominatedNode": "<none>",
+        "ReadinessGates": "<none>",
+        "Ready": "2/2",
+        "Restarts": "1 (103d16h ago)",
+        "Status": "Terminating"
+    },
     "metadata": {
         "annotations": {
             "cni.projectcalico.org/containerID": "e91ba740837e3a18f9af85a4967e26195ecd49d4c13d2d667f727b709fcf32f2",

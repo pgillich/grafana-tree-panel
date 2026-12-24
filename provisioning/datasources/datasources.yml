@@ -14,3 +14,18 @@ datasources:
     jsonData:
       allowedHosts:
         - http://host.docker.internal:8003
+
+  # The Grafana API itself, see examples/Grafana API (tree).json
+  # Use a Service Account token (bearerToken) instead of the basic auth for a non-local Grafana.
+  - name: Grafana API
+    type: yesoreyeram-infinity-datasource
+    uid: grafana-api
+    url: http://localhost:3000
+    basicAuth: true
+    basicAuthUser: admin
+    jsonData:
+      auth_method: basicAuth
+      allowedHosts:
+        - http://localhost:3000
+    secureJsonData:
+      basicAuthPassword: admin

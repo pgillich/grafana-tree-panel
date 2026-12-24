@@ -37,6 +37,10 @@ Complex formatting should be done in the query (for example JSONata), see below.
 
 ![simple-editor](https://github.com/pgillich/grafana-tree-panel/raw/main/images/v2/simple-editor.png)
 
+Another example is a Grafana API tree, which shows the datasources responses of the same Grafana instance using the provisioned `Grafana API` Infinity datasource, in `examples/Grafana API (tree).json` and `provisioning/datasources/datasources.yml:datasources[Grafana API]`:
+
+![grafana-api-tree](https://github.com/pgillich/grafana-tree-panel/raw/main/images/v2/grafana-api-tree.png)
+
 ## Datasource
 
 ### Infinity

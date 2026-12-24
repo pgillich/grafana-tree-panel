@@ -51,6 +51,8 @@ kubectl --namespace monitoring port-forward svc/kubectl-proxy --address 0.0.0.0 
 
 The example dashboards (`examples/`) can be imported with this datasource.
 
+`examples/Grafana API (tree).json` is a simple manual test dashboard, which needs no Kubernetes: it shows the `/api/search` and `/api/datasources` responses of the same Grafana, using the provisioned `Grafana API` Infinity datasource (basic auth `admin`/`admin`). For another Grafana, set the URL and use a Service Account token (Viewer role) as Bearer token instead.
+
 Running Grafana in another Docker Compose environment is also possible. The URL of the Infinity datasource (and its Allowed hosts) should be set to the external or docker IP address of the host.
 
 The `dist` directory should be mounted to the Grafana container and should be able to load without signature, see the related config options for a `docker-compose.yml`:

@@ -20,7 +20,7 @@
                 "--runInBand",
                 "--silent=false",
                 "--verbose=true",
-                "src/module.test.ts"
+                "src/module.test.tsx"
             ],
             "console": "integratedTerminal",
             "internalConsoleOptions": "neverOpen",

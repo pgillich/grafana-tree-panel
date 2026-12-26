@@ -4,21 +4,23 @@
 
 This panel plugin shows a tree from records, provided by a datasource. The plugin is optized and tested with [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) datasource.
 
-This plugin presents JSON API responses, for example Kubernetes resources received from Kubernetes API. A possible production environment is described at <https://github.com/pgillich/grafana-kubernetes>.
+This plugin presents JSON API responses, for example Kubernetes resources received from Kubernetes API. A possible production environment is described at <https://github.com/pgillich/grafana-kubernetes/tree/v0>.
+
+Requirements: Grafana >= 12.4.0 (React 18 and React 19). Older Grafana versions can use plugin version 0.1.9.
 
 Example screenshot about a Kubernetes Namespace:
 
-![2 panels](https://github.com/pgillich/grafana-tree-panel/raw/main/images/2panels.jpg)
+![2 panels](https://raw.githubusercontent.com/pgillich/grafana-tree-panel/v0/images/2panels.jpg)
 
 Screenshot about a panel editor:
 
-![simple-editor](https://github.com/pgillich/grafana-tree-panel/raw/main/images/simple-editor.png)
+![simple-editor](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/simple-editor.png)
 
 ## Datasource
 
 All values from datasource are converted to string. The object type is converted to JSON string. The best datasource is [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/), but other datasources may also be used, for example TestData Logs:
 
-![TestData, Logs](https://github.com/pgillich/grafana-tree-panel/raw/main/images/testdata.jpg)
+![TestData, Logs](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/testdata.jpg)
 
 The number of values in fields must be same, so missing values must be substituted. [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/) supports JSONata, so it's possible.
 
@@ -36,15 +38,15 @@ kubectl proxy --address 0.0.0.0 --accept-hosts='.*' --reject-methods=POST,PUT,PA
 
 It's highly recommended to use same JSONata expression in field definition, only the selected field should be different, for example:
 
-![Query editor 1](https://github.com/pgillich/grafana-tree-panel/raw/main/images/query_1.jpg)
+![Query editor 1](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/query_1.jpg)
 
-![Query editor 2](https://github.com/pgillich/grafana-tree-panel/raw/main/images/query_2.jpg)
+![Query editor 2](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/query_2.jpg)
 
 ## Panel Options
 
 Option descriptions can be read on the panel option editor:
 
-![Panel options](https://github.com/pgillich/grafana-tree-panel/raw/main/images/options.jpg)
+![Panel options](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/options.jpg)
 
 The default template engine is a simple and fast `${field}`-style expression processor, for example:
 
@@ -58,11 +60,11 @@ ${containerImage}
 If a more complex template engine is needed, [Handlebars](https://github.com/handlebars-lang/handlebars.js) can be used,
 which is a `{{field}}`-style engine, for example:
 
-![handlebars-options](https://github.com/pgillich/grafana-tree-panel/raw/main/images/handlebars-options.jpg)
+![handlebars-options](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/handlebars-options.jpg)
 
 Screenshot about a panel editor, with Handlebars engine:
 
-![handlebars-editor](https://github.com/pgillich/grafana-tree-panel/raw/main/images/handlebars-editor.png)
+![handlebars-editor](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/handlebars-editor.png)
 
 ## Handlebars extensions
 
@@ -102,11 +104,11 @@ $map(items, function($v) {{"rawPod": $v, "namespace": $v.metadata.namespace, "na
 
 Example screenshot for comparing Pod status info form raw Kubernetes API and from `printPodColumn` function:
 
-![simple-handlebars](https://github.com/pgillich/grafana-tree-panel/raw/main/images/simple-handlebars.png)
+![simple-handlebars](https://github.com/pgillich/grafana-tree-panel/raw/v0/images/simple-handlebars.png)
 
 ## Example Dashboards
 
-Example dashboards can be found in [examples](https://github.com/pgillich/grafana-tree-panel/raw/main/examples).
+Example dashboards can be found in [examples](https://github.com/pgillich/grafana-tree-panel/raw/v0/examples).
 
 * `Namespace Pods.json` Pods of a selected Namespace, Simple template engine
 * `All Pods.json` Pods of all Namespaces, Handlebars template engine with `kubectl` columns.

@@ -1,0 +1,82 @@
+{
+  "editable": true,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "expandLevel": 3,
+        "orderLevels": "asc",
+        "rootName": "Pods",
+        "serieColumn": "serieColumn",
+        "showItemCount": true,
+        "treeFieldTemplateEngine": "simple",
+        "treeFields": "${namespace}\n${appName}\n${name} (${statusPhase})"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[{\"columns\":[{\"text\":\"namespace\",\"type\":\"string\"},{\"text\":\"appName\",\"type\":\"string\"},{\"text\":\"name\",\"type\":\"string\"},{\"text\":\"statusPhase\",\"type\":\"string\"}],\"rows\":[[\"default\",\"redis\",\"redis-0\",\"Running\"],[\"default\",\"redis\",\"redis-1\",\"Pending\"],[\"monitoring\",\"grafana\",\"grafana-6d8f9c7b5-x2k4p\",\"Running\"]]}]"
+        }
+      ],
+      "title": "Tree",
+      "type": "pgillich-tree-panel"
+    },
+    {
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {},
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "no_data_points"
+        }
+      ],
+      "title": "No data",
+      "type": "pgillich-tree-panel"
+    }
+  ],
+  "schemaVersion": 41,
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Provisioned tree-panel dashboard",
+  "uid": "a538aeff-5a8a-42a5-901c-938d896fdd6f",
+  "version": 1
+}

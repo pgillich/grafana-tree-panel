@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/grafana/grafana/master/docs/sources/developers/plugins/plugin.schema.json",
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "panel",
   "name": "Tree View",
   "id": "pgillich-tree-panel",
@@ -10,16 +10,7 @@
       "name": "Peter Gillich",
       "url": "https://github.com/pgillich/"
     },
-    "keywords": [
-      "grafana",
-      "plugin",
-      "panel",
-      "tree",
-      "rest",
-      "json",
-      "jsonata",
-      "kubernetes"
-    ],
+    "keywords": ["grafana", "plugin", "panel", "tree", "rest", "json", "jsonata", "kubernetes"],
     "logos": {
       "small": "img/logo.svg",
       "large": "img/logo.svg"
@@ -39,7 +30,7 @@
       },
       {
         "name": "License",
-        "url": "https://github.com/pgillich/grafana-tree-panel/blob/master/LICENSE"
+        "url": "https://github.com/pgillich/grafana-tree-panel/blob/main/LICENSE"
       }
     ],
     "screenshots": [
@@ -56,8 +47,7 @@
     "updated": "%TODAY%"
   },
   "dependencies": {
-    "grafanaDependency": ">=8.0.0",
+    "grafanaDependency": ">=12.4.0",
     "plugins": []
-  },
-  "logs": false
+  }
 }

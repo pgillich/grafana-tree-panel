@@ -55,8 +55,8 @@ export function printPod(pod: V1Pod, now: Date): Map<string, string> {
   let readyContainers = 0;
   let lastRestartDate = zeroDate;
 
-  var reason: string;
-  var statusMessage: string | undefined;
+  let reason: string;
+  let statusMessage: string | undefined;
   reason = String(pod.status.phase);
   statusMessage = pod.status.message;
   if (pod.status.reason !== undefined && pod.status.reason !== '') {
@@ -103,8 +103,8 @@ export function printPod(pod: V1Pod, now: Date): Map<string, string> {
           container.state.terminated.message !== undefined
             ? `Terminated: ${container.state.terminated.message}`
             : container.state.terminated.exitCode !== 0
-            ? `Terminated: exit(${container.state.terminated.exitCode})`
-            : undefined;
+              ? `Terminated: exit(${container.state.terminated.exitCode})`
+              : undefined;
         initializing = true;
       } else if (
         container.state?.waiting !== undefined &&
@@ -149,8 +149,8 @@ export function printPod(pod: V1Pod, now: Date): Map<string, string> {
             container.state.terminated.message !== undefined
               ? `Terminated: ${container.state.terminated.message}`
               : container.state.terminated.exitCode !== 0
-              ? `Terminated: exit(${container.state.terminated.exitCode})`
-              : undefined;
+                ? `Terminated: exit(${container.state.terminated.exitCode})`
+                : undefined;
         } else if (container.state?.terminated !== undefined && container.state.terminated.reason !== '') {
           if (container.state.terminated.signal !== undefined && container.state.terminated.signal !== 0) {
             reason = 'Signal:' + container.state.terminated.signal;
@@ -161,8 +161,8 @@ export function printPod(pod: V1Pod, now: Date): Map<string, string> {
             container.state.terminated.message !== undefined
               ? `Terminated: ${container.state.terminated.message}`
               : container.state.terminated.exitCode !== 0
-              ? `Terminated: exit(${container.state.terminated.exitCode})`
-              : undefined;
+                ? `Terminated: exit(${container.state.terminated.exitCode})`
+                : undefined;
         } else if (container.ready && container.state?.running !== undefined) {
           hasRunning = true;
           readyContainers++;

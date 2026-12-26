@@ -1,6 +1,5 @@
 import React from 'react';
-import { configure, HTMLAttributes, mount, ReactWrapper } from 'enzyme';
-import Adapter from '@wojtekmaj/enzyme-adapter-react-17';
+import { render } from '@testing-library/react';
 import fs from 'fs';
 import jsonata from 'jsonata';
 import {
@@ -14,12 +13,9 @@ import {
   AbsoluteTimeRange,
   FieldType,
   Field,
-  ArrayVector,
 } from '@grafana/data';
 import { TreeFileldTemplateEngine, TreeLevelOrderMode, TreeOptions } from './types';
 import { TreePanel, Props, idSep } from './TreePanel';
-
-configure({ adapter: new Adapter() });
 
 const panelPropsDefault: PanelProps = {
   id: 1,
@@ -60,14 +56,14 @@ const podJsonata =
 
 describe('Data processing and panel rendering', () => {
   describe('Rendering', () => {
-    it('simple data', () => {
+    it('simple data', async () => {
       const options = {
         ...optionsDefault,
         treeFields: '${statusPhase}\n${cluster}; ${namespace}\n${appName} ${name}\n${containerImage} ${containerState}',
       } as TreeOptions;
 
       let seriesData: Array<Field<string>> = [];
-      const len = loadSerie(seriesData, 'test/mongo.json', podJsonata);
+      const len = await loadSerie(seriesData, 'test/mongo.json', podJsonata);
 
       const data = {
         series: [
@@ -87,10 +83,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -98,14 +93,14 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('empty data', () => {
+    it('empty data', async () => {
       const options = {
         ...optionsDefault,
         treeFields: '${statusPhase}\n${cluster}; ${namespace}\n${appName} ${name}\n${containerImage} ${containerState}',
       } as TreeOptions;
 
       let seriesData: Array<Field<string>> = [];
-      const len = loadSerie(seriesData, 'test/no-pod.json', podJsonata);
+      const len = await loadSerie(seriesData, 'test/no-pod.json', podJsonata);
 
       const data = {
         series: [
@@ -125,10 +120,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -136,7 +130,7 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('simple data, handlebars', () => {
+    it('simple data, handlebars', async () => {
       const options = {
         ...optionsDefault,
         treeFieldTemplateEngine: TreeFileldTemplateEngine.Handlebars,
@@ -145,7 +139,7 @@ describe('Data processing and panel rendering', () => {
       } as TreeOptions;
 
       let seriesData: Array<Field<string>> = [];
-      const len = loadSerie(seriesData, 'test/mongo.json', podJsonata);
+      const len = await loadSerie(seriesData, 'test/mongo.json', podJsonata);
 
       const data = {
         series: [
@@ -165,10 +159,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -176,7 +169,7 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('2 containers', () => {
+    it('2 containers', async () => {
       const options = {
         ...optionsDefault,
         treeFields:
@@ -184,7 +177,7 @@ describe('Data processing and panel rendering', () => {
       } as TreeOptions;
 
       let seriesData: Array<Field<string>> = [];
-      const len = loadSerie(seriesData, 'test/longhorn-system.json', podJsonata);
+      const len = await loadSerie(seriesData, 'test/longhorn-system.json', podJsonata);
 
       const data = {
         series: [
@@ -204,10 +197,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -215,7 +207,7 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('2 containers, handlebars', () => {
+    it('2 containers, handlebars', async () => {
       const options = {
         ...optionsDefault,
         treeFieldTemplateEngine: TreeFileldTemplateEngine.Handlebars,
@@ -224,7 +216,7 @@ describe('Data processing and panel rendering', () => {
       } as TreeOptions;
 
       let seriesData: Array<Field<string>> = [];
-      const len = loadSerie(seriesData, 'test/longhorn-system.json', podJsonata);
+      const len = await loadSerie(seriesData, 'test/longhorn-system.json', podJsonata);
 
       const data = {
         series: [
@@ -244,10 +236,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -255,17 +246,17 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('2 series', () => {
+    it('2 series', async () => {
       const options = {
         ...optionsDefault,
         treeFields: '${statusPhase}\n${cluster}; ${namespace}\n${appName} ${name}\n${containerImage}',
       } as TreeOptions;
 
       let seriesDataA: Array<Field<string>> = [];
-      const lenA = loadSerie(seriesDataA, 'test/redis.json', podJsonata);
+      const lenA = await loadSerie(seriesDataA, 'test/redis.json', podJsonata);
 
       let seriesDataB: Array<Field<string>> = [];
-      const lenB = loadSerie(seriesDataB, 'test/rabbitmq-system.json', podJsonata);
+      const lenB = await loadSerie(seriesDataB, 'test/rabbitmq-system.json', podJsonata);
 
       const data = {
         series: [
@@ -290,10 +281,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -301,7 +291,7 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('2 series, handlebars', () => {
+    it('2 series, handlebars', async () => {
       const options = {
         ...optionsDefault,
         treeFieldTemplateEngine: TreeFileldTemplateEngine.Handlebars,
@@ -309,10 +299,10 @@ describe('Data processing and panel rendering', () => {
       } as TreeOptions;
 
       let seriesDataA: Array<Field<string>> = [];
-      const lenA = loadSerie(seriesDataA, 'test/redis.json', podJsonata);
+      const lenA = await loadSerie(seriesDataA, 'test/redis.json', podJsonata);
 
       let seriesDataB: Array<Field<string>> = [];
-      const lenB = loadSerie(seriesDataB, 'test/rabbitmq-system.json', podJsonata);
+      const lenB = await loadSerie(seriesDataB, 'test/rabbitmq-system.json', podJsonata);
 
       const data = {
         series: [
@@ -337,10 +327,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -348,7 +337,7 @@ describe('Data processing and panel rendering', () => {
       expect(nodesRendered).toMatchSnapshot();
     });
 
-    it('simple data, handlebars, PodStatus', () => {
+    it('simple data, handlebars, PodStatus', async () => {
       const options = {
         ...optionsDefault,
         treeFieldTemplateEngine: TreeFileldTemplateEngine.Handlebars,
@@ -357,7 +346,7 @@ describe('Data processing and panel rendering', () => {
       } as TreeOptions;
 
       let seriesData: Array<Field<string>> = [];
-      const len = loadSerie(seriesData, 'test/mongo.json', podJsonata);
+      const len = await loadSerie(seriesData, 'test/mongo.json', podJsonata);
 
       const data = {
         series: [
@@ -377,10 +366,9 @@ describe('Data processing and panel rendering', () => {
         data: data,
       };
 
-      const wrapper = mount(<TreePanel {...params} />);
+      const { container } = render(<TreePanel {...params} />);
 
-      const nodes = wrapper.find('.customTreeItem');
-      const nodesRendered = stringNodes(nodes, false);
+      const nodesRendered = stringNodes(container, false);
       if (enableConsoleLog) {
         console.log('stringNodes():\n' + nodesRendered);
       }
@@ -390,14 +378,15 @@ describe('Data processing and panel rendering', () => {
   });
 });
 
-function stringNodes(root: ReactWrapper<HTMLAttributes, any, React.Component<{}, {}, any>>, showId: boolean): string {
+function stringNodes(root: HTMLElement, showId: boolean): string {
   let kv = new Map<string, string>();
-  root.forEach((node) => {
-    const value = node.prop('label');
-    if (node.key() === undefined || node.key() === null || value === undefined) {
+  root.querySelectorAll<HTMLElement>('.customTreeItem').forEach((node) => {
+    const key = node.dataset.nodeId;
+    const value = node.querySelector(':scope > div > .customTreeItemLabel')?.textContent;
+    if (key === undefined || value === undefined || value === null) {
       return;
     }
-    kv.set(node.key(), value);
+    kv.set(key, value);
   });
 
   let lines: string[] = [];
@@ -418,13 +407,13 @@ function makeField(name: string, values: string[]): Field<string> {
   return {
     name: name,
     type: FieldType.string,
-    values: new ArrayVector(values),
+    values: values,
     config: {},
   };
 }
 
-function loadSerie(seriesData: Array<Field<string>>, path: string, jsonAta: string): number {
-  const records = jsonata(jsonAta).evaluate(JSON.parse(String(fs.readFileSync(path))));
+async function loadSerie(seriesData: Array<Field<string>>, path: string, jsonAta: string): Promise<number> {
+  const records = await jsonata(jsonAta).evaluate(JSON.parse(String(fs.readFileSync(path))));
   if (enableConsoleLog) {
     console.log(records);
   }
@@ -450,69 +439,3 @@ function loadSerie(seriesData: Array<Field<string>>, path: string, jsonAta: stri
 
   return len;
 }
-
-/*
- * used only for reverse engineering
- *
-
-function findRootItem(
-  wrapper: ReactWrapper<any, Readonly<{}>, React.Component<{}, {}, any>>
-): ReactWrapper<any, Readonly<{}>, React.Component<{}, {}, any>> | undefined {
-  const props = wrapper.props();
-  if (enableConsoleLog) {
-    console.log(props);
-  }
-  const nodeId = wrapper.prop('nodeId');
-  if (nodeId !== undefined) {
-    return wrapper;
-  }
-
-  let root: ReactWrapper<any, Readonly<{}>, React.Component<{}, {}, any>> | undefined = undefined;
-  wrapper.children().forEach((child) => {
-    if (root === undefined) {
-      const w = findRootItem(child);
-      if (w !== undefined) {
-        root = w;
-      }
-    }
-  });
-
-  return root;
-}
-
-const stringRTree = function (item: ReactWrapper, indent: string, showId: boolean): string {
-  let key = '';
-  let label = '';
-  let children: any[] = [];
-  const props = typeof item.props === 'function' ? item.props() : item.props;
-  Object.entries(props).forEach((pair) => {
-    const [k, value] = pair;
-    switch (k) {
-      case 'key':
-        key = String(value);
-        break;
-      case 'label':
-        label = String(value);
-        break;
-      case 'children':
-        children = value as any[];
-        break;
-    }
-  });
-  if (key === '') {
-    key = typeof item.key === 'function' ? item.key() : String(item.key);
-  }
-
-  let stringItem = (showId ? indent + key + '\n' : '') + indent + label + '\n';
-  if (children !== undefined) {
-    children.forEach((child) => {
-      const childRE = child as ReactWrapper;
-      if (childRE !== undefined) {
-        stringItem += stringRTree(childRE, indent + '  ', showId);
-      }
-    });
-  }
-
-  return stringItem;
-};
-*/

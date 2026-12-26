@@ -13,6 +13,7 @@
 ### Bug fixes
 
 * Serie column is not added to the query result data frames anymore
+* No console logging in the panel (plugin validator `code-rules-console-logging`)
 
 <!-- 0.1.10 END -->
 

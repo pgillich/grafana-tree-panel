@@ -48,7 +48,6 @@ const optionsDefault = {
   showItemCount: true,
   orderLevels: TreeLevelOrderMode.Asc,
   expandLevel: 100,
-  enableConsoleLog: enableConsoleLog,
 } as TreeOptions;
 
 const podJsonata =

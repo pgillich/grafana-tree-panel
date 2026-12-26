@@ -16,7 +16,6 @@ export interface TreeOptions {
   expandLevel: number;
   showItemCount: boolean;
   orderLevels: TreeLevelOrderMode;
-  enableConsoleLog?: boolean;
 }
 
 export declare type IntOrString = number | string;

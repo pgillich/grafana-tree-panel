@@ -81,9 +81,6 @@ export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
   });
 
   const dataItems = buildTreeData(options, onlyUndefined ? [] : data.series);
-  if (!onlyUndefined && options.enableConsoleLog) {
-    console.log(stringTree(dataItems, '', false));
-  }
 
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     const defaultExpanded = new Set<string>();
@@ -160,14 +157,6 @@ export const TreePanel = ({ options, data, id, fieldConfig }: Props) => {
   );
 };
 
-function jsonMapReplacer(_key: string, value: any): any {
-  if (value instanceof Map) {
-    return Array.from(value.entries());
-  } else {
-    return value;
-  }
-}
-
 function orderValues(orderLevels: TreeLevelOrderMode) {
   return (valuesIterator: IterableIterator<DataItem>): DataItem[] => {
     let values = [...valuesIterator];
@@ -200,9 +189,6 @@ function buildTreeData(options: TreeOptions, series: DataFrame[]) {
   };
 
   childrenByField(rootItem, options, treeFields);
-  if (options.enableConsoleLog) {
-    console.log(JSON.stringify(rootItem, jsonMapReplacer));
-  }
 
   return rootItem;
 }
@@ -335,15 +321,6 @@ function getRows(fields: Field[], serieColumn: string, serieName: string): DataI
   }
 
   return rows;
-}
-
-function stringTree(item: DataItem, indent: string, showId: boolean): string {
-  let stringItem = (showId ? indent + item.id + '\n' : '') + indent + item.text + '\n';
-  item.groups.forEach((child) => {
-    stringItem += stringTree(child, indent + '  ', showId);
-  });
-
-  return stringItem;
 }
 
 /*

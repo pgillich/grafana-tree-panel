@@ -1,8 +1,8 @@
 # Changelog
 
-<!-- 0.2.0 START -->
+<!-- 1.0.0 START -->
 
-## 0.2.0 (2026-12-24)
+## 1.0.0 (2026-12-26)
 
 ### Features and enhancements
 
@@ -26,7 +26,7 @@
 * Leaves with the same label are not merged anymore
 * Empty list returned by Infinity is shown as an empty tree
 
-<!-- 0.2.0 END -->
+<!-- 1.0.0 END -->
 
 <!-- 0.1.9 START -->
 

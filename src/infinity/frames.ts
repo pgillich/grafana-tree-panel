@@ -129,7 +129,7 @@ interface DsQueryFrame {
   data?: { values?: unknown[][] };
 }
 
-// Converts a /api/ds/query result (dataplane JSON) of one refId into plain frames.
+// Converts a Grafana query response (dataplane JSON) of one refId into plain frames.
 export function framesFromDsQuery(response: any, refId: string): SimpleFrame[] {
   const result = response?.results?.[refId];
   if (!result) {

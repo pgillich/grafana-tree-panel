@@ -110,6 +110,7 @@ Example dashboards can be found in [examples](https://github.com/pgillich/grafan
 
 * `Namespace Pods (tree).json` Pods of a selected Namespace
 * `All Pods (tree).json` Pods of all Namespaces, raw Kubernetes phase and `kubectl` columns.
+* `Grafana API (tree).json` Example dashboard for Grafana API data
 
 ## Creating Issues
 

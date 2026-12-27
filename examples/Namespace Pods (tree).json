@@ -87,7 +87,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "pgillich-tree-panel",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "spec": {
               "options": {
                 "expandLevel": 100,
@@ -158,7 +158,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "pgillich-tree-panel",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "spec": {
               "options": {
                 "expandLevel": 100,

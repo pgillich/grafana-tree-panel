@@ -1,6 +1,6 @@
 {
   "name": "pgillich-tree-panel",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Tree View of records, for example Infinity datasource JSON responses",
   "scripts": {
     "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
